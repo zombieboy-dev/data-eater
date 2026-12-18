@@ -2,6 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
+<script>(function(){var t=null;try{t=localStorage.getItem("deTheme")}catch(e){}if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ডেটা খেকো Pro 😋 | আনলিমিটেড ডেটা শেষ করার টুল</title>
 <meta name="description" content="ফ্রি ওয়েব টুল: আপনার আনলিমিটেড এমবি/জিবি সর্বোচ্চ গতিতে ডাউনলোড ও আপলোড করে খরচ করুন। লিমিট, টাইমার, লাইভ গ্রাফ আর হিস্ট্রিসহ। Developed by 『ᴢᴏᴍʙɪᴇ_ʙᴏʏ』">
@@ -31,9 +32,8 @@
   .chip.on{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
   select,input[type=number],input[type=url]{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--track);background:var(--bg);color:var(--text);font-size:1rem}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  #customBox,#srvBox{display:none;margin-top:8px}
-  #customBox.show,#srvBox.show{display:block}
-  #srvBox input{margin-bottom:8px}
+  #customBox{display:none;margin-top:8px}
+  #customBox.show{display:block}
   #btn{width:100%;margin-top:18px;padding:15px;border:0;border-radius:14px;font-size:1.1rem;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2));cursor:pointer}
   #btn.stop{background:#ef4444}
   .note{margin-top:12px;font-size:.73rem;color:var(--muted);text-align:center;line-height:1.5}
@@ -88,6 +88,107 @@
   .later{background:none;border:0;color:var(--muted);font-size:.85rem;cursor:pointer;margin-top:4px;padding:8px}
   .dev{margin-top:20px;text-align:center;font-size:.8rem;color:var(--muted)}
   .dev b{display:block;margin-top:4px;font-size:1.05rem;letter-spacing:.5px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ===== Liquid Glass v2 (blue) ===== */
+:root,:root[data-theme="light"]{--page1:#e7f0ff;--page2:#e3f9f4;--bg:rgba(255,255,255,.5);--card:rgba(255,255,255,.55);--text:#101828;--muted:#586177;--track:rgba(60,80,120,.16);--gb:rgba(255,255,255,.85);--gs:0 14px 44px rgba(30,70,140,.2);--accent:#0a7aff;--accent2:#1fc8e8;--lens:rgba(105,115,140,.2);--orb1:#0a84ff;--orb2:#2dd4bf;--down:#22b455;--up:#f59e0b}
+:root[data-theme="dark"]{--page1:#04060d;--page2:#0a1526;--bg:rgba(255,255,255,.07);--card:rgba(255,255,255,.075);--text:#f2f6ff;--muted:#9aa6bf;--track:rgba(255,255,255,.15);--gb:rgba(255,255,255,.2);--gs:0 14px 44px rgba(0,0,0,.55);--accent:#4da3ff;--accent2:#22d3ee;--lens:rgba(255,255,255,.17);--orb1:#0a84ff;--orb2:#0e9f8e;--down:#30d158;--up:#ff9f0a}
+body{background:var(--page1);padding-bottom:120px}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(160deg,var(--page1),var(--page2))}
+.bgfx i{position:absolute;border-radius:50%;opacity:.55;background:radial-gradient(circle closest-side,var(--orbc) 0%,transparent 100%);will-change:transform;animation:orb 24s ease-in-out infinite alternate}
+.bgfx .o1{--orbc:var(--orb1);width:560px;height:560px;top:-220px;left:-220px}
+.bgfx .o2{--orbc:var(--orb2);width:600px;height:600px;bottom:-240px;right:-240px;animation-delay:-12s}
+@keyframes orb{to{transform:translate3d(70px,50px,0) scale(1.15)}}
+/* pause every decorative animation while the finger is on a control or the page scrolls -> zero lag */
+html.touch .bgfx i,html.touch .mod,html.touch .mod::after,html.touch .mod-ico,html.touch .mod-go::after,html.touch .arr{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.bgfx i,.mod,.mod::after,.mod-ico,.mod-go::after,.arr,.lens.go,.dot{animation:none}}
+.card{background:var(--card);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid var(--gb);border-radius:34px;box-shadow:var(--gs),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.08)}
+.stat,.hg,.sess,.week,canvas{background:var(--bg);border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.stat,.sess,canvas{border-radius:20px}
+.stat.d b,.s-top .d{color:var(--down)} .stat.u b{color:var(--up)}
+.chip{background:var(--bg);border:1px solid var(--gb);border-radius:99px;color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.4);transition:transform .15s,background .25s,color .25s}
+.chip:active{transform:scale(.95)}
+.chip.on{background:var(--lens);color:var(--accent);font-weight:700;border-color:var(--gb);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -6px 14px rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.12)}
+select,input[type=number],input[type=url]{background:var(--bg);color:var(--text);border:1px solid var(--gb);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#btn{border-radius:99px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 28px rgba(10,122,255,.45),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(0,0,0,.15);border:1px solid rgba(255,255,255,.4);transition:transform .15s}
+#btn:active{transform:scale(.97)}
+#btn.stop{background:#ff453a;box-shadow:0 10px 28px rgba(255,69,58,.5),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 6px rgba(0,0,0,.15)}
+.big{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{background:var(--track);border:1px solid var(--gb)}
+.bar>div{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 14px var(--accent)}
+.hero{border-radius:26px;background:linear-gradient(135deg,#0a7aff,#1fc8e8);border:1px solid rgba(255,255,255,.5);box-shadow:0 12px 32px rgba(10,122,255,.35),inset 0 2px 0 rgba(255,255,255,.55)}
+.wb{background:linear-gradient(180deg,var(--accent2),var(--accent))}
+.s-ico,.s-badge{background:var(--bg);border:1px solid var(--gb)}
+.s-badge{color:var(--accent)}
+.clear{background:var(--bg);border:1px solid var(--gb);border-radius:99px}
+.jb{border-radius:99px;border:1px solid rgba(255,255,255,.4);box-shadow:0 8px 22px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.5)}
+#pop{background:rgba(5,10,25,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pbox{background:var(--card);-webkit-backdrop-filter:blur(34px) saturate(180%);backdrop-filter:blur(34px) saturate(180%);border:1px solid var(--gb);border-radius:34px;box-shadow:0 24px 70px rgba(0,0,0,.4),inset 0 1.5px 0 rgba(255,255,255,.55)}
+.px{background:var(--bg);border:1px solid var(--gb)}
+#vHist .hist{margin-top:0;border-top:0;padding-top:0}
+.hist{border-top:1px solid var(--gb)}
+/* segmented control + sliding glass lens */
+.seg{position:relative;display:flex;padding:5px;border-radius:99px;background:var(--bg);border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px rgba(0,0,0,.08)}
+.seg button{flex:1;position:relative;z-index:1;border:0;background:none;color:var(--text);font:inherit;font-weight:600;font-size:.92rem;padding:11px 6px;border-radius:99px;cursor:pointer;transition:color .25s;-webkit-tap-highlight-color:transparent}
+.seg button.on{color:var(--accent);font-weight:700}
+.lens{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:99px;z-index:0;background:var(--lens);border:1px solid var(--gb);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65),inset 0 -8px 16px rgba(255,255,255,.12),0 6px 18px rgba(0,0,0,.14);-webkit-backdrop-filter:blur(6px) saturate(170%) brightness(1.1);backdrop-filter:blur(6px) saturate(170%) brightness(1.1);transition:left .55s cubic-bezier(.34,1.45,.5,1),width .55s cubic-bezier(.34,1.45,.5,1)}
+.lens.go{animation:squish .4s ease-out}
+@keyframes squish{0%{scale:1 1}40%{scale:1.025 1.03}100%{scale:1 1}}
+.dot{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:rgba(255,255,255,.3);border:1.5px solid var(--gb);box-shadow:0 0 0 1px rgba(0,0,0,.06);pointer-events:none;z-index:3;animation:dot .5s forwards}
+@keyframes dot{from{opacity:1;scale:.6}to{opacity:0;scale:1.6}}
+.theme{max-width:230px;margin:0 auto 18px}
+.theme button{padding:8px 6px;font-size:.82rem}
+.tabbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(320px,calc(100% - 32px));z-index:60;padding:6px;background:var(--card);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:var(--gs),inset 0 1.5px 0 rgba(255,255,255,.55)}
+.tabbar .lens{top:6px;bottom:6px}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 6px;font-size:.78rem}
+.tabbar svg{width:24px;height:24px}
+/* draggable lens */
+.seg{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.seg button{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.lens{left:0;transform:translate3d(var(--tx,0px),0,0);will-change:transform;-webkit-backdrop-filter:none;backdrop-filter:none;transition:transform .38s cubic-bezier(.22,1,.36,1),width .38s cubic-bezier(.22,1,.36,1)}
+.lens::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(255,255,255,.28);opacity:0;transition:opacity .15s ease-out;pointer-events:none}
+:root[data-theme="light"] .lens::after{background:rgba(255,255,255,.65)}
+.lens.hold::after{opacity:1}
+.lens.drag{transition:width .38s cubic-bezier(.22,1,.36,1)}
+.tools{display:flex;gap:8px;margin-bottom:18px}
+.tools .theme{flex:1;max-width:none;margin:0}
+.tools .theme button{font-size:.78rem}
+#modes button{font-size:.84rem;white-space:nowrap;padding-left:2px;padding-right:2px}
+/* network info */
+.net{margin:10px 0 12px;padding:8px 14px;border-radius:20px;background:var(--bg);border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);font-size:.8rem}
+.net[hidden]{display:none}
+.net-r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0}
+.net-r+.net-r{border-top:1px solid var(--gb)}
+.net-r span{color:var(--muted);white-space:nowrap}
+.net-r b{font-weight:600;text-align:right;word-break:break-all}
+#nIp{cursor:pointer;transition:filter .2s}
+#nIp.mask{filter:blur(6px)}
+/* small segments */
+.seg.sm button{padding:10px 2px;font-size:.8rem}
+#customBox .seg{align-self:stretch}
+#customBox .seg button{padding:0 4px;font-size:.9rem}
+/* mod apps promo */
+.mod{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;text-align:left;padding:18px 16px 16px;margin:4px 0 12px;border-radius:28px;text-decoration:none;color:#fff !important;background:linear-gradient(135deg,#ffb020 0%,#ff6a00 48%,#ff2d55 100%);border:1px solid rgba(255,255,255,.6);box-shadow:0 16px 38px rgba(255,90,0,.5),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -12px 26px rgba(255,255,255,.12);animation:modpulse 2.6s ease-in-out infinite;will-change:transform;-webkit-tap-highlight-color:transparent}
+@keyframes modpulse{50%{transform:scale(1.025)}}
+.mod::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-160%) skewX(-20deg);animation:modshine 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes modshine{0%,45%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(340%) skewX(-20deg)}}
+.mod-tag{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.6px;padding:4px 11px;border-radius:99px;background:#fff;color:#e11d48;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.mod-row{display:flex;align-items:center;gap:14px}
+.mod-ico{flex:none;width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:2.1rem;box-shadow:inset 0 2px 0 rgba(255,255,255,.5);animation:modbob 2.2s ease-in-out infinite}
+@keyframes modbob{50%{transform:translateY(-4px) rotate(-7deg)}}
+.mod-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.mod-txt b{font-size:1.28rem;font-weight:800;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.mod-txt small{font-size:.8rem;opacity:.97;line-height:1.45}
+.mod-go{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:99px;background:#fff;color:#ff4d00;font-size:1.08rem;font-weight:800;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.mod-go::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #fff;animation:modring 1.9s ease-out infinite;pointer-events:none}
+@keyframes modring{from{transform:scale(1);opacity:.9}to{transform:scale(1.06,1.5);opacity:0}}
+.arr{display:inline-block;font-style:normal;animation:modarr 1s ease-in-out infinite}
+@keyframes modarr{50%{transform:translateX(6px)}}
+.mod.sm{gap:10px;padding:14px 14px 13px;margin:0 0 10px;border-radius:24px}
+.mod.sm .mod-ico{width:52px;height:52px;font-size:1.7rem;border-radius:16px}
+.mod.sm .mod-txt b{font-size:1.1rem}
+.mod.sm .mod-txt small{font-size:.74rem}
+.mod.sm .mod-go{padding:11px;font-size:.98rem}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.pbox,.tabbar{background:var(--page1)}}
 </style>
 
 <meta property="og:type" content="website">
@@ -102,13 +203,26 @@
 <meta name="twitter:title" content="ডেটা খেকো Pro 😋 | আনলিমিটেড ডেটা শেষ করার টুল">
 <meta name="twitter:description" content="ফ্রি ওয়েব টুল: আপনার আনলিমিটেড এমবি/জিবি সর্বোচ্চ গতিতে ডাউনলোড ও আপলোড করে খরচ করুন। লিমিট, টাইমার, লাইভ গ্রাফ আর হিস্ট্রিসহ। Developed by 『ᴢᴏᴍʙɪᴇ_ʙᴏʏ』">
 <meta name="twitter:image" content="https://zombieboy-dev.github.io/data-eater/og-image.png">
-<meta name="theme-color" content="#7c3aed">
+<meta name="theme-color" content="#0a84ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ডেটা খেকো">
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><i class="o1"></i><i class="o2"></i></div>
 <div class="card">
   <h1>ডেটা খেকো Pro 😋</h1>
   <p class="sub">সর্বোচ্চ গতিতে এমবি/জিবি শেষ করার মেশিন</p>
 
+  <div class="tools">
+    <div class="seg theme" id="themeSeg"><i class="lens"></i><button data-v="light">☀️ লাইট</button><button data-v="dark">🌙 নাইট</button></div>
+    <div class="seg theme" id="langSeg"><i class="lens"></i><button data-v="bn">বাংলা</button><button data-v="en">English</button></div>
+  </div>
+
+<div id="vBurn">
   <div class="big" id="total">0.00</div>
   <div class="unit" id="unit">GB মোট খরচ</div>
   <div class="fun" id="fun"></div>
@@ -121,17 +235,22 @@
     <div class="stat u"><b id="uSpd">0</b><span>⬆️ MB/s</span></div>
     <div class="stat"><b id="peak">0</b><span>🔥 সর্বোচ্চ গতি (Mbps)</span></div>
     <div class="stat"><b id="time">00:00</b><span>⏱️ সময়</span></div>
+    <div class="stat"><b id="pingV">–</b><span>📶 পিং (ms)</span></div>
+    <div class="stat"><b id="jitV">–</b><span>〰️ জিটার (ms)</span></div>
+  </div>
+
+  <div class="net" id="net" hidden>
+    <div class="net-r"><span>🌐 আপনার আইপি</span><b id="nIp">—</b></div>
+    <div class="net-r"><span>📡 নেটওয়ার্ক</span><b id="nIsp">—</b></div>
+    <div class="net-r"><span>📍 লোকেশন</span><b id="nLoc">—</b></div>
+    <div class="net-r"><span>☁️ সার্ভার</span><b id="nSrv">—</b></div>
   </div>
 
   <canvas id="graph"></canvas>
   <div class="legend"><span style="color:var(--down)">● ডাউনলোড</span><span style="color:var(--up)">● আপলোড</span><span>(MB/s, শেষ ৬০ স্যাম্পল)</span></div>
 
   <h3>মোড</h3>
-  <div class="chips" id="modes">
-    <div class="chip" data-v="down">⬇️ ডাউনলোড</div>
-    <div class="chip" data-v="up">⬆️ আপলোড</div>
-    <div class="chip on" data-v="both">⬇️⬆️ দুটোই</div>
-  </div>
+  <div class="seg" id="modes"><i class="lens"></i><button data-v="down">⬇️ ডাউনলোড</button><button data-v="up">⬆️ আপলোড</button><button class="on" data-v="both">⬇️⬆️ দুটোই</button></div>
 
   <h3>লিমিট (ডাউনলোড + আপলোড মিলিয়ে)</h3>
   <div class="chips" id="limits">
@@ -142,38 +261,21 @@
     <div class="chip" data-v="custom">✏️ কাস্টম</div>
     <div class="chip" data-v="inf">♾️ আনলিমিটেড</div>
   </div>
-  <div id="customBox"><div class="row"><input id="customGB" type="number" min="0.01" step="any" placeholder="সংখ্যা লিখুন"><select id="customUnit"><option value="MB">MB</option><option value="GB" selected>GB</option></select></div></div>
+  <div id="customBox"><div class="row"><input id="customGB" type="number" min="0.01" step="any" placeholder="সংখ্যা লিখুন"><div class="seg sm" id="unitSeg"><i class="lens"></i><button data-v="MB">MB</button><button class="on" data-v="GB">GB</button></div></div></div>
 
-  <div>
-    <div>
-      <h3>⏲️ সময়ের লিমিট</h3>
-      <select id="timeLimit">
-        <option value="0" selected>নেই</option>
-        <option value="300">৫ মিনিট</option>
-        <option value="900">১৫ মিনিট</option>
-        <option value="1800">৩০ মিনিট</option>
-        <option value="3600">১ ঘণ্টা</option>
-        <option value="10800">৩ ঘণ্টা</option>
-        <option value="21600">৬ ঘণ্টা</option>
-      </select>
-    </div>
-  </div>
+  <h3>⏲️ সময়ের লিমিট</h3>
+  <div class="seg sm" id="timeSeg"><i class="lens"></i><button class="on" data-v="0">নেই</button><button data-v="300">৫ মি</button><button data-v="900">১৫ মি</button><button data-v="1800">৩০ মি</button><button data-v="3600">১ ঘ</button><button data-v="10800">৩ ঘ</button><button data-v="21600">৬ ঘ</button></div>
 
-  <h3>কানেকশন সংখ্যা (বেশি = দ্রুত)</h3>
-  <select id="threads">
-    <option value="2">২টা</option>
-    <option value="4">৪টা</option>
-    <option value="6">৬টা</option>
-    <option value="8" selected>৮টা (সুপারিশ)</option>
-    <option value="16">১৬টা (ম্যাক্সিমাম)</option>
-  </select>
-
-  <label class="tg"><input type="checkbox" id="bg" checked><div><b>🔋 ব্যাকগ্রাউন্ডে চালু রাখুন</b><small>অন থাকলে অন্য অ্যাপে গেলে বা স্ক্রিন অফ হলেও চলার চেষ্টা করবে। ব্যাটারি বেশি খরচ হবে।</small></div></label>
+  <h3>🚀 কানেকশন সংখ্যা (বেশি = দ্রুত)</h3>
+  <div class="seg sm" id="thrSeg"><i class="lens"></i><button data-v="2">২</button><button data-v="4">৪</button><button data-v="6">৬</button><button class="on" data-v="8">৮</button><button data-v="16">১৬</button></div>
 
   <button id="btn">শুরু করুন 🚀</button>
   <div id="err"></div>
   <div class="note">চলার সময় ট্যাব খোলা ও স্ক্রিন অন রাখুন।<br>আনলিমিটেড মোডে নিজে "বন্ধ করুন" চাপতে হবে।</div>
 
+</div>
+
+<div id="vHist" hidden>
   <div class="hist">
     <div class="hero">
       <small>🏆 জীবনে মোট খরচ করেছেন</small>
@@ -194,15 +296,29 @@
     <button class="clear" id="clearHist">🗑️ হিস্ট্রি মুছুন</button>
   </div>
 
+</div>
+
   <div class="join">
     <h3>📢 আমাদের সাথে থাকুন</h3>
+    <a class="mod" href="https://t.me/modapp_xyz" target="_blank" rel="noopener" data-join>
+      <span class="mod-tag">🔥 হট</span>
+      <span class="mod-row">
+        <span class="mod-ico">📱</span>
+        <span class="mod-txt"><b>মোড অ্যাপ চ্যানেল</b><small>নতুন নতুন মোড অ্যাপ আর আপডেট সবার আগে পেতে জয়েন করুন</small></span>
+      </span>
+      <span class="mod-go"><span>এখনই জয়েন করুন</span><i class="arr">→</i></span>
+    </a>
     <a class="jb tg" href="https://t.me/NetXBD" target="_blank" rel="noopener" data-join>✈️ টেলিগ্রামে জয়েন করুন</a>
     <a class="jb fb" href="https://www.facebook.com/unknown.xyzed" target="_blank" rel="noopener" data-join>👍 ফেসবুকে ফলো করুন</a>
-    <a class="jb2" href="https://t.me/modapp_xyz" target="_blank" rel="noopener" data-join>📱 মোড অ্যাপ চ্যানেল</a>
   </div>
 
   <div class="dev">👨‍💻 Developed by<b>『ᴢᴏᴍʙɪᴇ_ʙᴏʏ』</b></div>
 </div>
+
+<nav class="seg tabbar" id="tabs"><i class="lens"></i>
+  <button class="on" data-v="burn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><span>বার্ন</span></button>
+  <button data-v="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>হিস্ট্রি</span></button>
+</nav>
 
 <div id="pop" role="dialog" aria-modal="true">
   <div class="pbox">
@@ -210,6 +326,14 @@
     <div class="emo">🎉</div>
     <h2>আমাদের সাথে থাকুন!</h2>
     <p>নতুন টুল, অ্যাপ আর আপডেট সবার আগে পেতে আমাদের টেলিগ্রাম চ্যানেলে জয়েন করুন আর ফেসবুকে ফলো করুন।</p>
+    <a class="mod sm" href="https://t.me/modapp_xyz" target="_blank" rel="noopener" data-join>
+      <span class="mod-tag">🔥 হট</span>
+      <span class="mod-row">
+        <span class="mod-ico">📱</span>
+        <span class="mod-txt"><b>মোড অ্যাপ চ্যানেল</b><small>নতুন নতুন মোড অ্যাপ আর আপডেট সবার আগে পেতে জয়েন করুন</small></span>
+      </span>
+      <span class="mod-go"><span>এখনই জয়েন করুন</span><i class="arr">→</i></span>
+    </a>
     <a class="jb tg" href="https://t.me/NetXBD" target="_blank" rel="noopener" data-join>✈️ টেলিগ্রামে জয়েন করুন</a>
     <a class="jb fb" href="https://www.facebook.com/unknown.xyzed" target="_blank" rel="noopener" data-join>👍 ফেসবুকে ফলো করুন</a>
     <button class="later" id="later">পরে করবো</button>
@@ -219,15 +343,22 @@
 <script>
 const $ = id => document.getElementById(id);
 const MB = 1024**2, GB = 1024**3;
-const CF_DOWN = "https://speed.cloudflare.com/__down?bytes=25000000";
-const CF_UP = "https://speed.cloudflare.com/__up";
+const DOWN_URL = "https://speed.cloudflare.com/__down?bytes=";
+const UP_URL = "https://speed.cloudflare.com/__up";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+let LANG = (navigator.language || "bn").toLowerCase().indexOf("bn") === 0 ? "bn" : "en";
+try{ const sv = localStorage.getItem("deLang"); if (sv === "en" || sv === "bn") LANG = sv; }catch(e){}
+const L = (bn, en) => LANG === "en" ? en : bn;
+const LOC = () => LANG === "en" ? "en-US" : "bn-BD";
+let btnState = "start";
+function paintBtn(){ $("btn").textContent = btnState === "stop" ? L("বন্ধ করুন ✋","Stop ✋") : btnState === "again" ? L("আবার শুরু করুন 🚀","Start again 🚀") : L("শুরু করুন 🚀","Start 🚀"); }
 
 let mode = "both", limitKey = "5";
 let running = false, down = 0, up = 0, startT = 0, t0 = 0, ctrl = null, timer = null, wake = null;
-let lastD = 0, lastU = 0, lastT = 0, peak = 0;
+let lastD = 0, lastU = 0, lastT = 0, peak = 0, endT = 0;
 let gD = [], gU = [];
-let cfg = {limitBytes: Infinity, timeLimit: 0, capMB: 0, dUrl: CF_DOWN, uUrl: CF_UP, custom: false};
+let cfg = {limitBytes: Infinity, timeLimit: 0};
+let S = null; // current session token: stale workers from an earlier run exit when S changes
 
 /* ---------- chips ---------- */
 function pick(boxId, cb){
@@ -237,8 +368,7 @@ function pick(boxId, cb){
     c.classList.add("on"); cb(c.dataset.v);
   });
 }
-pick("modes", v => mode = v);
-pick("limits", v => { limitKey = v; $("customBox").classList.toggle("show", v === "custom"); });
+pick("limits", v => { limitKey = v; $("customBox").classList.toggle("show", v === "custom"); if (v === "custom") requestAnimationFrame(() => placeLens($("unitSeg"))); });
 
 /* ---------- storage (safe) ---------- */
 function load(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
@@ -246,7 +376,7 @@ function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){
 
 function size(b){ return b >= GB ? (b/GB).toFixed(2)+" GB" : (b/MB).toFixed(1)+" MB"; }
 function dur(s){ s = Math.floor(s); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
-  return (h ? h+"ঘ " : "") + (m ? m+"মি " : "") + x+"সে"; }
+  return (h ? h+L("ঘ ","h ") : "") + (m ? m+L("মি ","m ") : "") + x+L("সে","s"); }
 
 /* ---------- history ---------- */
 function short(b){ return b >= GB ? (b/GB).toFixed(1)+"G" : b >= MB ? Math.round(b/MB)+"M" : ""; }
@@ -269,7 +399,7 @@ function renderHist(){
 
   // last 7 days
   const days = [], now = new Date(); now.setHours(0,0,0,0);
-  for (let i=6;i>=0;i--){ const d = new Date(now); d.setDate(d.getDate()-i); days.push({start:d.getTime(), label:d.toLocaleDateString("bn-BD",{weekday:"short"}), t:0}); }
+  for (let i=6;i>=0;i--){ const d = new Date(now); d.setDate(d.getDate()-i); days.push({start:d.getTime(), label:d.toLocaleDateString(LOC(),{weekday:"short"}), t:0}); }
   h.forEach(x => { if (!x.ts) return; const d = days.find(y => x.ts >= y.start && x.ts < y.start + 86400000); if (d) d.t += x.t; });
   const mx = Math.max(...days.map(d => d.t), 1);
   $("week").innerHTML = days.map(d =>
@@ -279,20 +409,20 @@ function renderHist(){
   $("histList").innerHTML = h.length ? h.map(x => {
     const d = x.dn != null ? x.dn : x.t, u = x.up != null ? x.up : 0;
     const dp = x.t ? Math.round(d/x.t*100) : 100;
-    const when = x.ts ? new Date(x.ts).toLocaleDateString("bn-BD",{day:"numeric",month:"short"}) + " · " + new Date(x.ts).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"}) : (x.d || "");
+    const when = x.ts ? new Date(x.ts).toLocaleDateString(LOC(),{day:"numeric",month:"short"}) + " · " + new Date(x.ts).toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"}) : (x.d || "");
     return `<div class="sess">
       <div class="s-top"><div class="s-ico">${MODE_ICO[x.m] || "📦"}</div><div><b>${size(x.t)}</b><small>${when}</small></div><span class="s-badge">${x.a} MB/s</span></div>
       <div class="s-bar"><i style="width:${dp}%;background:var(--down)"></i><i style="width:${100-dp}%;background:var(--up)"></i></div>
       <div class="s-meta"><span>⬇️ ${size(d)}</span><span>⬆️ ${size(u)}</span><span>⏱️ ${dur(x.s)}</span>${x.pk ? `<span>🔥 ${Math.round(x.pk)} Mbps</span>` : ""}</div>
     </div>`;
-  }).join("") : `<div class="empty">এখনো কোনো সেশন নেই 😴<br>প্রথম সেশন চালান!</div>`;
+  }).join("") : `<div class="empty">${L("এখনো কোনো সেশন নেই 😴<br>প্রথম সেশন চালান!","No sessions yet 😴<br>Run your first one!")}</div>`;
 }
 
 let clearArmed = false;
 $("clearHist").onclick = () => {
   const b = $("clearHist");
-  if (!clearArmed){ clearArmed = true; b.textContent = "⚠️ নিশ্চিত? আবার চাপুন"; setTimeout(() => { clearArmed = false; b.textContent = "🗑️ হিস্ট্রি মুছুন"; }, 3000); return; }
-  clearArmed = false; b.textContent = "🗑️ হিস্ট্রি মুছুন";
+  if (!clearArmed){ clearArmed = true; b.textContent = L("⚠️ নিশ্চিত? আবার চাপুন","⚠️ Sure? Tap again"); setTimeout(() => { clearArmed = false; b.textContent = L("🗑️ হিস্ট্রি মুছুন","🗑️ Clear history"); }, 3000); return; }
+  clearArmed = false; b.textContent = L("🗑️ হিস্ট্রি মুছুন","🗑️ Clear history");
   save("deHist", []); save("deLife", 0); save("deStats", {n:0, dn:0, up:0, pk:0}); renderHist();
 };
 
@@ -311,8 +441,8 @@ function saveSession(total, secs){
 /* ---------- fun comparison ---------- */
 function funText(b){
   if (b < 50*MB) return "";
-  const f = n => n >= 100 ? Math.round(n).toLocaleString("bn-BD") : n.toFixed(1);
-  return `≈ 🖼️ ${f(b/(3*MB))}টা ছবি · 🎵 ${f(b/(5*MB))}টা গান · 🎬 ${f(b/(2*GB))}টা HD সিনেমা`;
+  const f = n => n >= 100 ? Math.round(n).toLocaleString(LOC()) : n.toFixed(1);
+  return L(`≈ 🖼️ ${f(b/(3*MB))}টা ছবি · 🎵 ${f(b/(5*MB))}টা গান · 🎬 ${f(b/(2*GB))}টা HD সিনেমা`, `≈ 🖼️ ${f(b/(3*MB))} photos · 🎵 ${f(b/(5*MB))} songs · 🎬 ${f(b/(2*GB))} HD movies`);
 }
 
 /* ---------- graph ---------- */
@@ -341,8 +471,8 @@ function overLimit(){ return totalB() >= cfg.limitBytes; }
 
 function render(){
   const total = totalB();
-  if (total >= GB){ $("total").textContent = (total/GB).toFixed(2); $("unit").textContent = "GB মোট খরচ"; }
-  else { $("total").textContent = (total/MB).toFixed(1); $("unit").textContent = "MB মোট খরচ"; }
+  if (total >= GB){ $("total").textContent = (total/GB).toFixed(2); $("unit").textContent = L("GB মোট খরচ","GB used"); }
+  else { $("total").textContent = (total/MB).toFixed(1); $("unit").textContent = L("MB মোট খরচ","MB used"); }
   $("dTot").textContent = size(down); $("uTot").textContent = size(up);
   $("fun").textContent = funText(total);
 
@@ -355,18 +485,10 @@ function render(){
     drawGraph();
     lastD = down; lastU = up; lastT = now;
   }
-  const sec = (Date.now()-startT)/1000;
+  const sec = startT ? ((running ? Date.now() : (endT || Date.now())) - startT)/1000 : 0;
   $("time").textContent = String(Math.floor(sec/60)).padStart(2,"0")+":"+String(Math.floor(sec%60)).padStart(2,"0");
   $("fill").style.width = cfg.limitBytes === Infinity ? "100%" : Math.min(100, total/cfg.limitBytes*100)+"%";
-  if (running && cfg.timeLimit && sec >= cfg.timeLimit){ $("err").textContent = "⏲️ সময় শেষ!"; finish(); }
-}
-
-/* ---------- speed cap ---------- */
-async function throttle(){
-  if (!cfg.capMB) return;
-  const allowed = cfg.capMB*MB*((performance.now()-t0)/1000);
-  const over = totalB() - allowed;
-  if (over > 0) await sleep(over/(cfg.capMB*MB)*1000);
+  if (running && cfg.timeLimit && sec >= cfg.timeLimit){ $("err").textContent = L("⏲️ সময় শেষ!","⏲️ Time's up!"); finish(true); }
 }
 
 /* ---------- workers ---------- */
@@ -374,16 +496,21 @@ function bust(u){ return u + (u.includes("?") ? "&" : "?") + "r=" + Math.random(
 
 let maxActive = 8, failCount = 0;
 function onFail(kind, e){
+  if (e && e.rate && maxActive > 2){
+    maxActive = Math.max(2, Math.floor(maxActive/2));
+    $("err").textContent = L("⚠️ সার্ভার ব্লক করছে, কানেকশন কমিয়ে " + maxActive + "টা করা হলো...", "⚠️ Server is limiting us, reduced to " + maxActive + " connections...");
+    return;
+  }
   failCount++;
   if (failCount % 3 === 0 && maxActive > 2){
     maxActive = Math.max(2, Math.floor(maxActive/2));
-    $("err").textContent = "⚠️ সার্ভার ব্লক করছে, কানেকশন কমিয়ে " + maxActive + "টা করা হলো...";
+    $("err").textContent = L("⚠️ সার্ভার ব্লক করছে, কানেকশন কমিয়ে " + maxActive + "টা করা হলো...", "⚠️ Server is limiting us, reduced to " + maxActive + " connections...");
     return;
   }
   let hint = "";
   if (location.protocol !== "https:" && location.protocol !== "http:")
-    hint = " | পেজটা " + location.protocol + " থেকে খোলা, GitHub Pages থেকে খুলে দেখুন";
-  $("err").textContent = kind + "ে সমস্যা: " + (e.message || "কানেকশন") + " — আবার চেষ্টা করছে..." + hint;
+    hint = L(" | পেজটা " + location.protocol + " থেকে খোলা, GitHub Pages থেকে খুলে দেখুন", " | page opened from " + location.protocol + " — open it via GitHub Pages");
+  $("err").textContent = kind + L("ে সমস্যা: ", " error: ") + (e.message || L("কানেকশন","connection")) + L(" — আবার চেষ্টা করছে...", " — retrying...") + hint;
 }
 
 const LADDER = [
@@ -394,44 +521,45 @@ const LADDER = [
 ];
 let step = 0, stepFails = 0;
 
-async function downWorker(id){
+async function downWorker(id, my){
   await sleep(id*150);
-  while (running && !overLimit()){
+  while (running && my === S && !overLimit()){
     if (id >= maxActive){ await sleep(800); continue; }
+    // uploads in flight already "own" the rest of the limit: wait for them instead of overshooting
+    if (cfg.limitBytes !== Infinity && totalB() + my.inflight >= cfg.limitBytes){ await sleep(100); continue; }
     try{
-      const L = cfg.cf ? LADDER[step] : {stream:true, cache:true};
-      const url = cfg.cf ? "https://speed.cloudflare.com/__down?bytes=" + L.bytes : cfg.dUrl;
+      const lv = LADDER[step];
       const opts = {signal: ctrl.signal};
-      if (L.cache) opts.cache = "no-store";
-      const res = await fetch(bust(url), opts);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      if (L.stream){
+      if (lv.cache) opts.cache = "no-store";
+      const res = await fetch(bust(DOWN_URL + lv.bytes), opts);
+      if (!res.ok){ const er = new Error("HTTP " + res.status); er.rate = res.status === 429 || res.status === 403; throw er; }
+      if (lv.stream){
         const reader = res.body.getReader();
-        while (running){
+        while (running && my === S){
           const {done, value} = await reader.read();
           if (done) break;
           if (failCount){ failCount = 0; $("err").textContent = ""; }
           stepFails = 0;
           down += value.length;
-          if (overLimit()){ finish(); break; }
-          await throttle();
+          if (overLimit()){ finish(true); break; }
+          if (cfg.limitBytes !== Infinity && totalB() + my.inflight >= cfg.limitBytes){ reader.cancel().catch(() => {}); break; }
         }
       } else {
         const buf = await res.arrayBuffer();
+        if (my !== S) return;
         if (failCount){ failCount = 0; $("err").textContent = ""; }
         stepFails = 0;
         down += buf.byteLength;
-        if (overLimit()){ finish(); break; }
-        await throttle();
+        if (overLimit()){ finish(true); break; }
       }
     }catch(e){
-      if (!running) return;
-      onFail("ডাউনলোড", e);
-      if (cfg.cf && ++stepFails >= 2 && step < LADDER.length-1){
+      if (!running || my !== S) return;
+      onFail(L("ডাউনলোড","Download"), e);
+      if (++stepFails >= 2 && step < LADDER.length-1){
         step++; stepFails = 0;
-        $("err").textContent += " [ছোট ফাইলে চেষ্টা: ধাপ " + (step+1) + "/" + LADDER.length + "]";
+        $("err").textContent += L(" [ছোট ফাইলে চেষ্টা: ধাপ ", " [trying smaller files: step ") + (step+1) + "/" + LADDER.length + "]";
       }
-      await sleep(1000 + Math.random()*1500);
+      await sleep(e && e.rate ? 5000 : 1000 + Math.random()*1500);
     }
   }
 }
@@ -442,49 +570,34 @@ function makeBuf(){
   return buf;
 }
 
-async function upWorker(buf, id){
+async function upWorker(buf, id, my){
   await sleep(id*150);
-  while (running && !overLimit()){
+  while (running && my === S && !overLimit()){
     if (id >= maxActive){ await sleep(800); continue; }
+    let n = buf.length;
+    if (cfg.limitBytes !== Infinity){            // never send more than what is left under the limit
+      const rem = cfg.limitBytes - totalB() - my.inflight;
+      if (rem <= 0){ await sleep(100); continue; }
+      n = Math.min(n, Math.ceil(rem));
+    }
+    my.inflight += n;
     try{
-      await fetch(cfg.uUrl, {method:"POST", body: buf, cache:"no-store", signal: ctrl.signal});
-      if (!running) return;
+      const res = await fetch(UP_URL, {method:"POST", body: n === buf.length ? buf : buf.subarray(0, n), cache:"no-store", signal: ctrl.signal});
+      if (!res.ok){ const er = new Error("HTTP " + res.status); er.rate = res.status === 429 || res.status === 403; throw er; }
+      if (!running || my !== S) return;
       if (failCount){ failCount = 0; $("err").textContent = ""; }
-      up += buf.length;
-      if (overLimit()){ finish(); break; }
-      await throttle();
+      up += n;
+      if (overLimit()){ finish(true); break; }
     }catch(e){
-      if (!running) return;
-      onFail("আপলোড", e);
-      await sleep(1000 + Math.random()*1500);
+      if (!running || my !== S) return;
+      onFail(L("আপলোড","Upload"), e);
+      await sleep(e && e.rate ? 5000 : 1000 + Math.random()*1500);
+    }finally{
+      my.inflight -= n;
     }
   }
 }
 
-/* ---------- background keep-alive ---------- */
-let keepAudio = null;
-function silentWav(){
-  const sr = 8000, n = sr, buf = new ArrayBuffer(44+n), v = new DataView(buf);
-  const w = (o,t) => { for (let i=0;i<t.length;i++) v.setUint8(o+i, t.charCodeAt(i)); };
-  w(0,"RIFF"); v.setUint32(4,36+n,true); w(8,"WAVE"); w(12,"fmt "); v.setUint32(16,16,true);
-  v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true); v.setUint32(28,sr,true);
-  v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,"data"); v.setUint32(40,n,true);
-  for (let i=0;i<n;i++) v.setUint8(44+i, 128 + (i%2));
-  return URL.createObjectURL(new Blob([buf], {type:"audio/wav"}));
-}
-function startKeepAlive(){
-  if (!$("bg").checked) return;
-  try{
-    if (!keepAudio){ keepAudio = new Audio(silentWav()); keepAudio.loop = true; }
-    keepAudio.play().catch(()=>{});
-    if ("mediaSession" in navigator){
-      navigator.mediaSession.metadata = new MediaMetadata({title:"ডেটা খেকো চলছে 😋", artist:"『ᴢᴏᴍʙɪᴇ_ʙᴏʏ』"});
-      navigator.mediaSession.setActionHandler("pause", () => finish());
-      navigator.mediaSession.setActionHandler("stop", () => finish());
-    }
-  }catch(e){}
-}
-function stopKeepAlive(){ try{ if (keepAudio) keepAudio.pause(); }catch(e){} }
 document.addEventListener("visibilitychange", async () => {
   if (running && document.visibilityState === "visible" && navigator.wakeLock){
     try{ wake = await navigator.wakeLock.request("screen"); }catch(e){}
@@ -496,72 +609,345 @@ async function start(){
   // read settings
   let lim;
   if (limitKey === "inf") lim = Infinity;
-  else if (limitKey === "custom") lim = parseFloat($("customGB").value) * ($("customUnit").value === "MB" ? 1/1024 : 1);
+  else if (limitKey === "custom") lim = parseFloat($("customGB").value) * (segVal("unitSeg") === "MB" ? 1/1024 : 1);
   else lim = parseFloat(limitKey);
-  if (!(lim > 0)){ $("err").textContent = "সঠিক সংখ্যা দিন"; return; }
+  if (!(lim > 0)){ $("err").textContent = L("সঠিক সংখ্যা দিন","Enter a valid number"); return; }
   cfg.limitBytes = lim === Infinity ? Infinity : lim*GB;
-  cfg.timeLimit = parseInt($("timeLimit").value);
-  cfg.capMB = 0;
-  cfg.dUrl = CF_DOWN; cfg.uUrl = CF_UP; cfg.cf = true;
+  cfg.timeLimit = parseInt(segVal("timeSeg"));
 
-  running = true; down = up = 0; peak = 0; gD = []; gU = [];
+  const my = S = {inflight: 0};
+  running = true; endT = 0; down = up = 0; peak = 0; gD = []; gU = [];
   startT = Date.now(); t0 = performance.now(); lastD = lastU = 0; lastT = t0;
   ctrl = new AbortController(); $("err").textContent = "";
-  $("btn").textContent = "বন্ধ করুন ✋"; $("btn").classList.add("stop");
-  startKeepAlive();
+  btnState = "stop"; paintBtn(); $("btn").classList.add("stop");
   try{ if (navigator.wakeLock) wake = await navigator.wakeLock.request("screen"); }catch(e){}
   timer = setInterval(render, 250);
+  pingStart();
 
-  const n = parseInt($("threads").value), jobs = [];
+  const n = parseInt(segVal("thrSeg")), jobs = [];
   failCount = 0; step = 0; stepFails = 0;
-  if (mode === "down"){ maxActive = n; for (let i=0;i<n;i++) jobs.push(downWorker(i)); }
-  else if (mode === "up"){ maxActive = n; const b = makeBuf(); for (let i=0;i<n;i++) jobs.push(upWorker(b, i)); }
+  if (mode === "down"){ maxActive = n; for (let i=0;i<n;i++) jobs.push(downWorker(i, my)); }
+  else if (mode === "up"){ maxActive = n; const b = makeBuf(); for (let i=0;i<n;i++) jobs.push(upWorker(b, i, my)); }
   else {
     const b = makeBuf(), h = Math.max(1, Math.floor(n/2));
     maxActive = h;
-    for (let i=0;i<h;i++){ jobs.push(downWorker(i)); jobs.push(upWorker(b, i)); }
+    for (let i=0;i<h;i++){ jobs.push(downWorker(i, my)); jobs.push(upWorker(b, i, my)); }
   }
   await Promise.all(jobs);
-  finish();
+  if (my === S) finish();
 }
 
-function finish(){
+function finish(auto){
   if (!running && !timer) return;
-  running = false;
+  running = false; endT = Date.now();
   if (ctrl) ctrl.abort();
   clearInterval(timer); timer = null;
-  stopKeepAlive();
+  pingStop();
   render();
   if (wake){ wake.release().catch(()=>{}); wake = null; }
-  $("btn").textContent = "আবার শুরু করুন 🚀"; $("btn").classList.remove("stop");
+  btnState = "again"; paintBtn(); $("btn").classList.remove("stop");
   $("dSpd").textContent = "0"; $("uSpd").textContent = "0";
   saveSession(totalB(), (Date.now()-startT)/1000);
+  if (auto) notifyDone();
 }
 
+/* ---------- network info + ping ---------- */
+const NET = {ip:"", isp:"", loc:"", srv:""};
+function setNet(){
+  $("nIp").textContent = NET.ip || "—"; $("nIsp").textContent = NET.isp || "—";
+  $("nLoc").textContent = NET.loc || "—"; $("nSrv").textContent = NET.srv || "—";
+  $("net").hidden = !(NET.ip || NET.srv);
+}
+async function loadNet(){
+  const txt = async u => { const r = await fetch(u, {cache:"no-store"}); if (!r.ok) throw 0; return r; };
+  const [meta, hdr, trace] = await Promise.allSettled([
+    txt("https://speed.cloudflare.com/meta").then(r => r.json()),
+    txt(bust(DOWN_URL + "0")),
+    txt("https://www.cloudflare.com/cdn-cgi/trace").then(r => r.text())
+  ]);
+  const m = meta.status === "fulfilled" && meta.value && typeof meta.value === "object" ? meta.value : {};
+  const h = k => hdr.status === "fulfilled" ? (hdr.value.headers.get(k) || "") : "";
+  const t = {};
+  if (trace.status === "fulfilled") trace.value.split("\n").forEach(l => { const i = l.indexOf("="); if (i > 0) t[l.slice(0,i)] = l.slice(i+1).trim(); });
+  const colo = m.colo || h("cf-meta-colo") || t.colo || "";
+  const city = m.city || h("cf-meta-city") || "", cc = m.country || h("cf-meta-country") || t.loc || "";
+  NET.ip = m.clientIp || h("cf-meta-ip") || t.ip || "";
+  NET.isp = m.asOrganization || (h("cf-meta-asn") ? "AS" + h("cf-meta-asn") : "");
+  NET.loc = [city, cc].filter(Boolean).join(", ");
+  NET.srv = colo ? "Cloudflare · " + colo : "";
+  setNet();
+}
+$("nIp").onclick = () => $("nIp").classList.toggle("mask");
+
+const pw = []; let pingBusy = false, pingTimer = null;
+async function pingOnce(){
+  const t = performance.now();
+  const r = await fetch(bust(DOWN_URL + "0"), {cache:"no-store"}); if (!r.ok) throw 0;
+  await r.arrayBuffer(); return performance.now() - t;
+}
+function showPing(){
+  if (!pw.length) return;
+  let j = 0; for (let i = 1; i < pw.length; i++) j += Math.abs(pw[i] - pw[i-1]);
+  $("pingV").textContent = Math.round(pw[pw.length-1]);
+  $("jitV").textContent = pw.length > 1 ? (j / (pw.length-1)).toFixed(1) : "0";
+}
+async function probe(){            // one probe while a session runs (shows loaded latency)
+  if (pingBusy) return; pingBusy = true;
+  try{ pw.push(await pingOnce()); if (pw.length > 10) pw.shift(); showPing(); }catch(e){} finally{ pingBusy = false; }
+}
+async function idlePing(){         // 5 probes when idle; the first one pays for the TLS handshake, so it is dropped
+  if (running || pingBusy) return; pingBusy = true;
+  try{
+    const xs = []; for (let i = 0; i < 5 && !running; i++){ try{ xs.push(await pingOnce()); }catch(e){} }
+    if (xs.length > 1) xs.shift();
+    if (xs.length && !running){ pw.length = 0; xs.forEach(x => pw.push(x)); showPing(); }
+  }finally{ pingBusy = false; }
+}
+function pingStart(){ clearInterval(pingTimer); pingTimer = setInterval(probe, 2000); }
+function pingStop(){ clearInterval(pingTimer); pingTimer = null; setTimeout(idlePing, 1500); }
+loadNet(); idlePing();
+document.addEventListener("visibilitychange", () => { if (!document.hidden){ idlePing(); if (!NET.ip) loadNet(); } });
+
+const BASE_TITLE = document.title;
+function notifyDone(){
+  try{ if (navigator.vibrate) navigator.vibrate([220,110,220,110,380]); }catch(e){}
+  if (document.hidden) document.title = L("✅ শেষ! — ","✅ Done! — ") + BASE_TITLE;
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) document.title = BASE_TITLE; });
 $("btn").onclick = () => running ? finish() : start();
 renderHist(); drawGraph();
 window.addEventListener("resize", drawGraph);
 
-/* ---------- join popup ---------- */
-(function(){
-  const pop = $("pop"), KEY = "deJoin";
-  const st = load(KEY, {t:0, j:false});
-  const wait = st.j ? 7*86400000 : 86400000;
-  function close(joined){
-    pop.classList.remove("show");
-    save(KEY, {t: Date.now(), j: !!(joined || st.j)});
+/* ---------- liquid glass segmented controls ---------- */
+function placeLens(box){
+  const on = box.querySelector("button.on"), lens = box.querySelector(".lens");
+  if (!on || !lens || !on.offsetWidth) return;
+  if (!lens.dataset.ready){
+    lens.style.transition = "none";
+    lens.style.setProperty("--tx", on.offsetLeft + "px"); lens.style.width = on.offsetWidth + "px";
+    requestAnimationFrame(() => { lens.style.transition = ""; lens.dataset.ready = "1"; });
+  } else { lens.style.setProperty("--tx", on.offsetLeft + "px"); lens.style.width = on.offsetWidth + "px"; }
+}
+function seg(id, cb, lock){
+  const box = $(id), lens = box.querySelector(".lens");
+  const btns = () => [...box.querySelectorAll("button")];
+  const current = () => box.querySelector("button.on");
+  const setOn = b => btns().forEach(x => x.classList.toggle("on", x === b));
+  let st = null;
+
+  function commit(b, startBtn, squish){
+    setOn(b); placeLens(box);
+    if (squish){ lens.classList.remove("go"); void lens.offsetWidth; lens.classList.add("go"); }
+    if (b !== startBtn) cb(b.dataset.v);
   }
-  if (Date.now() - st.t > wait) setTimeout(() => pop.classList.add("show"), 1500);
-  $("px").onclick = () => close(false);
-  $("later").onclick = () => close(false);
-  pop.addEventListener("click", e => { if (e.target === pop) close(false); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") close(false); });
-  document.querySelectorAll("[data-join]").forEach(a => a.addEventListener("click", () => {
-    save(KEY, {t: Date.now(), j: true});
-    if (pop.classList.contains("show")) pop.classList.remove("show");
-  }));
+
+  const root = document.documentElement;
+  function applyDrag(s){
+    s.raf = 0;
+    const left = Math.max(s.min, Math.min(s.max, s.cx - s.rl - s.off));
+    lens.style.setProperty("--tx", left + "px");
+    const c = left + s.lw/2;
+    const m = s.ms.find(x => c >= x.l && c < x.l + x.w);
+    if (m && m.b !== s.cur){ s.cur = m.b; setOn(m.b); }
+  }
+
+  box.addEventListener("pointerdown", e => {
+    if (st || (lock && running)) return;
+    const r = box.getBoundingClientRect(), lr = lens.getBoundingClientRect();
+    const bs = btns(), last = bs[bs.length-1], lw = lens.offsetWidth;
+    st = {x0:e.clientX, cx:e.clientX, drag:false, id:e.pointerId, raf:0,
+          onLens: e.clientX >= lr.left && e.clientX <= lr.right, off: e.clientX - lr.left, start: current(), cur: current(),
+          rl: r.left, lw: lw, min: bs[0].offsetLeft, max: last.offsetLeft + last.offsetWidth - lw,
+          ms: bs.map(b => ({b: b, l: b.offsetLeft, w: b.offsetWidth}))};
+    root.classList.add("touch");
+    const d = document.createElement("i");
+    d.className = "dot"; d.style.left = (e.clientX - r.left) + "px"; d.style.top = (e.clientY - r.top) + "px";
+    box.appendChild(d); setTimeout(() => d.remove(), 520);
+    try{ box.setPointerCapture(e.pointerId); }catch(_){}
+    if (st.onLens){ lens.classList.remove("go"); lens.classList.add("hold"); }
+  });
+
+  box.addEventListener("pointermove", e => {
+    if (!st || e.pointerId !== st.id) return;
+    if (!st.drag){
+      if (st.onLens && Math.abs(e.clientX - st.x0) > 4){ st.drag = true; lens.classList.add("drag"); }
+      else return;
+    }
+    st.cx = e.clientX;
+    if (!st.raf){ const s = st; s.raf = requestAnimationFrame(() => { if (st === s) applyDrag(s); }); }
+  });
+
+  const end = e => {
+    if (!st || e.pointerId !== st.id) return;
+    const s = st; st = null;
+    if (s.raf){ cancelAnimationFrame(s.raf); if (s.drag) applyDrag(s); }
+    root.classList.remove("touch");
+    lens.classList.remove("hold","drag");
+    try{ box.releasePointerCapture(e.pointerId); }catch(_){}
+    if (s.drag){ commit(current(), s.start, false); return; }
+    if (e.type === "pointercancel") return;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const b = el && el.closest ? el.closest("#" + id + " button") : null;
+    if (b && b !== s.start) commit(b, s.start, true);
+  };
+  box.addEventListener("pointerup", end);
+  box.addEventListener("pointercancel", end);
+  box.addEventListener("click", e => {
+    if (e.detail !== 0 || (lock && running)) return;
+    const b = e.target.closest("button");
+    if (b && b !== current()) commit(b, current(), true);
+  });
+  placeLens(box);
+}
+
+/* ---------- language (bn / en) ---------- */
+const EN = {
+"ডেটা খেকো Pro 😋": "Data Eater Pro 😋",
+"সর্বোচ্চ গতিতে এমবি/জিবি শেষ করার মেশিন": "Burn your MB/GB at max speed",
+"☀️ লাইট": "☀️ Light",
+"🌙 নাইট": "🌙 Night",
+"GB মোট খরচ": "GB used",
+"⬇️ ডাউনলোড হয়েছে": "⬇️ Downloaded",
+"⬆️ আপলোড হয়েছে": "⬆️ Uploaded",
+"🔥 সর্বোচ্চ গতি (Mbps)": "🔥 Peak speed (Mbps)",
+"⏱️ সময়": "⏱️ Time",
+"● ডাউনলোড": "● Download",
+"● আপলোড": "● Upload",
+"(MB/s, শেষ ৬০ স্যাম্পল)": "(MB/s, last 60 samples)",
+"মোড": "Mode",
+"⬇️ ডাউনলোড": "⬇️ Download",
+"⬆️ আপলোড": "⬆️ Upload",
+"⬇️⬆️ দুটোই": "⬇️⬆️ Both",
+"লিমিট (ডাউনলোড + আপলোড মিলিয়ে)": "Limit (download + upload combined)",
+"✏️ কাস্টম": "✏️ Custom",
+"♾️ আনলিমিটেড": "♾️ Unlimited",
+"⏲️ সময়ের লিমিট": "⏲️ Time limit",
+"নেই": "Off",
+"৫ মি": "5m",
+"১৫ মি": "15m",
+"৩০ মি": "30m",
+"১ ঘ": "1h",
+"৩ ঘ": "3h",
+"৬ ঘ": "6h",
+"🚀 কানেকশন সংখ্যা (বেশি = দ্রুত)": "🚀 Connections (more = faster)",
+"২": "2",
+"৪": "4",
+"৬": "6",
+"৮": "8",
+"১৬": "16",
+"শুরু করুন 🚀": "Start 🚀",
+"চলার সময় ট্যাব খোলা ও স্ক্রিন অন রাখুন।": "Keep this tab open and the screen on while it runs.",
+"আনলিমিটেড মোডে নিজে \"বন্ধ করুন\" চাপতে হবে।": "In Unlimited mode, tap \"Stop\" yourself.",
+"🏆 জীবনে মোট খরচ করেছেন": "🏆 Total burned, all time",
+"সেশন": "Sessions",
+"গড় MB/s": "Avg MB/s",
+"সেরা Mbps": "Best Mbps",
+"সবচেয়ে বড়": "Biggest",
+"📊 শেষ ৭ দিন": "📊 Last 7 days",
+"🕘 সর্বশেষ সেশন": "🕘 Recent sessions",
+"🗑️ হিস্ট্রি মুছুন": "🗑️ Clear history",
+"📢 আমাদের সাথে থাকুন": "📢 Stay with us",
+"✈️ টেলিগ্রামে জয়েন করুন": "✈️ Join on Telegram",
+"👍 ফেসবুকে ফলো করুন": "👍 Follow on Facebook",
+"মোড অ্যাপ চ্যানেল": "Mod Apps Channel",
+"নতুন নতুন মোড অ্যাপ আর আপডেট সবার আগে পেতে জয়েন করুন": "Join to get new mod apps and updates before everyone else",
+"জয়েন করুন →": "Join →",
+"🔥 হট": "🔥 HOT",
+"📶 পিং (ms)": "📶 Ping (ms)",
+"〰️ জিটার (ms)": "〰️ Jitter (ms)",
+"🌐 আপনার আইপি": "🌐 Your IP",
+"📡 নেটওয়ার্ক": "📡 Network",
+"📍 লোকেশন": "📍 Location",
+"☁️ সার্ভার": "☁️ Server",
+"এখনই জয়েন করুন": "Join now",
+"বার্ন": "Burn",
+"হিস্ট্রি": "History",
+"আমাদের সাথে থাকুন!": "Stay with us!",
+"নতুন টুল, অ্যাপ আর আপডেট সবার আগে পেতে আমাদের টেলিগ্রাম চ্যানেলে জয়েন করুন আর ফেসবুকে ফলো করুন।": "Join our Telegram channel and follow us on Facebook to get new tools, apps and updates first.",
+"পরে করবো": "Maybe later"
+};
+function applyLang(){
+  document.documentElement.lang = LANG;
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => {
+    const p = n.parentNode; return (p && !/^(SCRIPT|STYLE)$/.test(p.nodeName)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }});
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n => {
+    if (n.__bn === undefined){ const t = n.nodeValue.trim(); n.__bn = (Object.prototype.hasOwnProperty.call(EN, t)) ? t : null; }
+    if (n.__bn){
+      const v = n.nodeValue, lead = v.match(/^\s*/)[0], trail = v.match(/\s*$/)[0];
+      n.nodeValue = lead + (LANG === "en" ? EN[n.__bn] : n.__bn) + trail;
+    }
+  });
+  $("customGB").placeholder = L("সংখ্যা লিখুন","Enter a number");
+  $("px").setAttribute("aria-label", L("বন্ধ করুন","Close"));
+  paintBtn();
+}
+(function(){ let tm = 0; const root = document.documentElement;
+  addEventListener("scroll", () => { root.classList.add("touch"); clearTimeout(tm); tm = setTimeout(() => root.classList.remove("touch"), 140); }, {passive:true}); })();
+const segVal = id => $(id).querySelector("button.on").dataset.v;
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  try{ localStorage.setItem("deTheme", t); }catch(e){}
+  drawGraph();
+}
+try{
+  const mq = matchMedia("(prefers-color-scheme:dark)");
+  const follow = () => {
+    let saved = null; try{ saved = localStorage.getItem("deTheme"); }catch(e){}
+    if (saved === "dark" || saved === "light") return;
+    const t = mq.matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+    $("themeSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === t));
+    placeLens($("themeSeg")); drawGraph();
+  };
+  if (mq.addEventListener) mq.addEventListener("change", follow); else if (mq.addListener) mq.addListener(follow);
+}catch(e){}
+const SEGS = ["modes","themeSeg","langSeg","tabs","timeSeg","thrSeg","unitSeg"];
+const curTheme = document.documentElement.getAttribute("data-theme");
+$("themeSeg").querySelector('[data-v="'+curTheme+'"]').classList.add("on");
+seg("modes", v => mode = v, true);
+$("langSeg").querySelector('[data-v="'+LANG+'"]').classList.add("on");
+seg("langSeg", v => { LANG = v; try{ localStorage.setItem("deLang", v); }catch(e){} applyLang(); render(); renderHist(); SEGS.forEach(i => placeLens($(i))); }, false);
+seg("themeSeg", setTheme, false);
+seg("timeSeg", () => {}, true);
+seg("thrSeg", () => {}, true);
+seg("unitSeg", () => {}, true);
+applyLang(); SEGS.forEach(i => placeLens($(i)));
+seg("tabs", v => {
+  $("vBurn").hidden = v !== "burn"; $("vHist").hidden = v !== "hist";
+  window.scrollTo({top:0, behavior:"smooth"});
+  if (v === "burn") SEGS.forEach(i => placeLens($(i))); else renderHist();
+}, false);
+window.addEventListener("resize", () => SEGS.forEach(i => placeLens($(i))));
+window.addEventListener("load", () => SEGS.forEach(i => placeLens($(i))));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => SEGS.forEach(i => placeLens($(i))));
+
+
+/* ---------- join popup: twice a day ---------- */
+(function(){
+  const pop = $("pop"), KEY = "deJoin2", PER_DAY = 2, GAP = 4*3600*1000;   // max 2 per day, at least 4 h apart
+  const day = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(); };
+  const state = () => { const v = load(KEY, {d:"", n:0, t:0}); return v.d === day() ? v : {d: day(), n: 0, t: 0}; };
+  function show(){
+    if (pop.classList.contains("show") || running || document.hidden) return;   // never interrupt a running session
+    const s = state();
+    if (s.n >= PER_DAY || (s.n > 0 && Date.now() - s.t < GAP)) return;
+    s.n++; s.t = Date.now(); save(KEY, s);
+    pop.classList.add("show");
+  }
+  const close = () => pop.classList.remove("show");
+  setTimeout(show, 1500);
+  setInterval(show, 60000);                                                   // app left open: 2nd popup after the gap
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(show, 800); });
+  $("px").onclick = close; $("later").onclick = close;
+  pop.addEventListener("click", e => { if (e.target === pop) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  document.querySelectorAll("[data-join]").forEach(a => a.addEventListener("click", close));
 })();
 
+/* ---------- installable (PWA) ---------- */
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor)
+  navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>
