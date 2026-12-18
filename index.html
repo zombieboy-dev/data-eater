@@ -67,6 +67,10 @@
   .s-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.72rem;color:var(--muted)}
   .empty{text-align:center;color:var(--muted);font-size:.8rem;padding:18px 0}
   .clear{background:none;border:1.5px solid var(--track);border-radius:12px;color:#ef4444;font-size:.8rem;margin-top:6px;cursor:pointer;width:100%;padding:10px}
+  .tg{display:flex;align-items:flex-start;gap:10px;margin-top:14px;background:var(--bg);border-radius:14px;padding:12px;cursor:pointer}
+  .tg input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+  .tg b{display:block;font-size:.9rem}
+  .tg small{color:var(--muted);font-size:.72rem;line-height:1.4}
   .dev{margin-top:20px;text-align:center;font-size:.8rem;color:var(--muted)}
   .dev b{display:block;margin-top:4px;font-size:1.05rem;letter-spacing:.5px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
@@ -134,6 +138,8 @@
     <option value="8" selected>৮টা (সুপারিশ)</option>
     <option value="16">১৬টা (ম্যাক্সিমাম)</option>
   </select>
+
+  <label class="tg"><input type="checkbox" id="bg" checked><div><b>🔋 ব্যাকগ্রাউন্ডে চালু রাখুন</b><small>অন থাকলে অন্য অ্যাপে গেলে বা স্ক্রিন অফ হলেও চলার চেষ্টা করবে। ব্যাটারি বেশি খরচ হবে।</small></div></label>
 
   <button id="btn">শুরু করুন 🚀</button>
   <div id="err"></div>
@@ -407,6 +413,36 @@ async function upWorker(buf, id){
   }
 }
 
+/* ---------- background keep-alive ---------- */
+let keepAudio = null;
+function silentWav(){
+  const sr = 8000, n = sr, buf = new ArrayBuffer(44+n), v = new DataView(buf);
+  const w = (o,t) => { for (let i=0;i<t.length;i++) v.setUint8(o+i, t.charCodeAt(i)); };
+  w(0,"RIFF"); v.setUint32(4,36+n,true); w(8,"WAVE"); w(12,"fmt "); v.setUint32(16,16,true);
+  v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true); v.setUint32(28,sr,true);
+  v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,"data"); v.setUint32(40,n,true);
+  for (let i=0;i<n;i++) v.setUint8(44+i, 128 + (i%2));
+  return URL.createObjectURL(new Blob([buf], {type:"audio/wav"}));
+}
+function startKeepAlive(){
+  if (!$("bg").checked) return;
+  try{
+    if (!keepAudio){ keepAudio = new Audio(silentWav()); keepAudio.loop = true; }
+    keepAudio.play().catch(()=>{});
+    if ("mediaSession" in navigator){
+      navigator.mediaSession.metadata = new MediaMetadata({title:"ডেটা খেকো চলছে 😋", artist:"『ᴢᴏᴍʙɪᴇ_ʙᴏʏ』"});
+      navigator.mediaSession.setActionHandler("pause", () => finish());
+      navigator.mediaSession.setActionHandler("stop", () => finish());
+    }
+  }catch(e){}
+}
+function stopKeepAlive(){ try{ if (keepAudio) keepAudio.pause(); }catch(e){} }
+document.addEventListener("visibilitychange", async () => {
+  if (running && document.visibilityState === "visible" && navigator.wakeLock){
+    try{ wake = await navigator.wakeLock.request("screen"); }catch(e){}
+  }
+});
+
 /* ---------- start / finish ---------- */
 async function start(){
   // read settings
@@ -424,6 +460,7 @@ async function start(){
   startT = Date.now(); t0 = performance.now(); lastD = lastU = 0; lastT = t0;
   ctrl = new AbortController(); $("err").textContent = "";
   $("btn").textContent = "বন্ধ করুন ✋"; $("btn").classList.add("stop");
+  startKeepAlive();
   try{ if (navigator.wakeLock) wake = await navigator.wakeLock.request("screen"); }catch(e){}
   timer = setInterval(render, 250);
 
@@ -445,6 +482,7 @@ function finish(){
   running = false;
   if (ctrl) ctrl.abort();
   clearInterval(timer); timer = null;
+  stopKeepAlive();
   render();
   if (wake){ wake.release().catch(()=>{}); wake = null; }
   $("btn").textContent = "আবার শুরু করুন 🚀"; $("btn").classList.remove("stop");
