@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "ডেটা খেকো Pro",
+  "short_name": "ডেটা খেকো",
+  "description": "সর্বোচ্চ গতিতে এমবি/জিবি খরচ করার টুল — লিমিট, টাইমার, পিং, লাইভ গ্রাফ ও হিস্ট্রিসহ",
+  "lang": "bn",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04060d",
+  "theme_color": "#0a84ff",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

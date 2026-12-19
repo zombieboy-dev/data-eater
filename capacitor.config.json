@@ -1,0 +1,8 @@
+{
+  "appId": "com.zombieboy.dataeater",
+  "appName": "ডেটা খেকো Pro",
+  "webDir": "www",
+  "backgroundColor": "#04060d",
+  "server": { "androidScheme": "https" },
+  "android": { "adjustMarginsForEdgeToEdge": "auto", "allowMixedContent": false }
+}

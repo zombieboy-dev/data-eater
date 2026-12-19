@@ -205,8 +205,8 @@ select,input[type=number],input[type=url]{background:var(--bg);color:var(--text)
 <meta name="twitter:image" content="https://zombieboy-dev.github.io/data-eater/og-image.png">
 <meta name="theme-color" content="#0a84ff">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ডেটা খেকো">
@@ -923,22 +923,20 @@ window.addEventListener("load", () => SEGS.forEach(i => placeLens($(i))));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => SEGS.forEach(i => placeLens($(i))));
 
 
-/* ---------- join popup: twice a day ---------- */
+/* ---------- join popup: every time the app is opened ---------- */
 (function(){
-  const pop = $("pop"), KEY = "deJoin2", PER_DAY = 2, GAP = 4*3600*1000;   // max 2 per day, at least 4 h apart
-  const day = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(); };
-  const state = () => { const v = load(KEY, {d:"", n:0, t:0}); return v.d === day() ? v : {d: day(), n: 0, t: 0}; };
+  const pop = $("pop"); let hiddenAt = 0;
   function show(){
     if (pop.classList.contains("show") || running || document.hidden) return;   // never interrupt a running session
-    const s = state();
-    if (s.n >= PER_DAY || (s.n > 0 && Date.now() - s.t < GAP)) return;
-    s.n++; s.t = Date.now(); save(KEY, s);
     pop.classList.add("show");
   }
   const close = () => pop.classList.remove("show");
-  setTimeout(show, 1500);
-  setInterval(show, 60000);                                                   // app left open: 2nd popup after the gap
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(show, 800); });
+  setTimeout(show, 1200);                                                      // every page / app open
+  document.addEventListener("visibilitychange", () => {                       // coming back to the app after a while counts as opening it again
+    if (document.hidden){ hiddenAt = Date.now(); return; }
+    if (hiddenAt && Date.now() - hiddenAt > 20000) setTimeout(show, 600);
+    hiddenAt = 0;
+  });
   $("px").onclick = close; $("later").onclick = close;
   pop.addEventListener("click", e => { if (e.target === pop) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
