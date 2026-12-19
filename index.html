@@ -76,6 +76,13 @@
   .jb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:14px;color:#fff !important;text-decoration:none;font-weight:700;font-size:1rem;margin-bottom:8px}
   .jb.tg{background:linear-gradient(90deg,#229ed9,#1c7fb5)}
   .jb.fb{background:linear-gradient(90deg,#1877f2,#0f5bc4)}
+  .dlapp{display:flex;align-items:center;gap:12px;margin:2px 0 14px;padding:12px 14px;border-radius:20px;text-decoration:none;color:#fff !important;background:linear-gradient(135deg,#16a34a,#22d3ee);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 26px rgba(34,197,94,.38),inset 0 2px 0 rgba(255,255,255,.45);-webkit-tap-highlight-color:transparent}
+  .dlapp[hidden]{display:none}
+  .dl-ico{flex:none;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+  .dl-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
+  .dl-txt b{font-size:1.02rem;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+  .dl-txt small{font-size:.74rem;opacity:.95}
+  .dlapp .arr{font-size:1.2rem;font-weight:800}
   .jb2{display:inline-block;font-size:.78rem;color:var(--muted) !important;text-decoration:none;border-bottom:1px dashed var(--muted)}
   #pop{position:fixed;inset:0;background:rgba(10,8,20,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;z-index:99}
   #pop.show{display:flex;animation:fade .25s}
@@ -223,6 +230,11 @@ select,input[type=number],input[type=url]{background:var(--bg);color:var(--text)
   </div>
 
 <div id="vBurn">
+  <a class="dlapp" id="dlApp" href="https://github.com/zombieboy-dev/data-eater/releases/latest/download/DataEater.apk" rel="noopener" hidden>
+    <span class="dl-ico">📥</span>
+    <span class="dl-txt"><b>অ্যাপ ডাউনলোড করুন</b><small>Android APK • ফ্রি • ~৪ MB</small></span>
+    <i class="arr">→</i>
+  </a>
   <div class="big" id="total">0.00</div>
   <div class="unit" id="unit">GB মোট খরচ</div>
   <div class="fun" id="fun"></div>
@@ -853,6 +865,8 @@ const EN = {
 "নতুন নতুন মোড অ্যাপ আর আপডেট সবার আগে পেতে জয়েন করুন": "Join to get new mod apps and updates before everyone else",
 "জয়েন করুন →": "Join →",
 "🔥 হট": "🔥 HOT",
+"অ্যাপ ডাউনলোড করুন": "Download the app",
+"Android APK • ফ্রি • ~৪ MB": "Android APK • Free • ~4 MB",
 "📶 পিং (ms)": "📶 Ping (ms)",
 "〰️ জিটার (ms)": "〰️ Jitter (ms)",
 "🌐 আপনার আইপি": "🌐 Your IP",
@@ -941,6 +955,13 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => SEGS
   pop.addEventListener("click", e => { if (e.target === pop) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   document.querySelectorAll("[data-join]").forEach(a => a.addEventListener("click", close));
+})();
+
+/* ---------- APK download button: hidden inside the installed app and on iPhone ---------- */
+(function(){
+  const inApp = window.Capacitor || navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (!inApp && !ios) $("dlApp").hidden = false;
 })();
 
 /* ---------- installable (PWA) ---------- */
