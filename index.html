@@ -76,7 +76,7 @@
   .jb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:14px;color:#fff !important;text-decoration:none;font-weight:700;font-size:1rem;margin-bottom:8px}
   .jb.tg{background:linear-gradient(90deg,#229ed9,#1c7fb5)}
   .jb.fb{background:linear-gradient(90deg,#1877f2,#0f5bc4)}
-  .dlapp{display:flex;align-items:center;gap:12px;margin:2px 0 14px;padding:12px 14px;border-radius:20px;text-decoration:none;color:#fff !important;background:linear-gradient(135deg,#16a34a,#22d3ee);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 26px rgba(34,197,94,.38),inset 0 2px 0 rgba(255,255,255,.45);-webkit-tap-highlight-color:transparent}
+  .dlapp{display:flex;align-items:center;gap:12px;margin:2px 0 14px;padding:12px 14px;border-radius:20px;text-decoration:none;color:#fff !important;background:linear-gradient(135deg,#00c98d,#22d3ee);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 26px rgba(0,201,141,.38),inset 0 2px 0 rgba(255,255,255,.45);-webkit-tap-highlight-color:transparent}
   .dlapp[hidden]{display:none}
   .dl-ico{flex:none;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
   .dl-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
@@ -97,17 +97,18 @@
   .dev b{display:block;margin-top:4px;font-size:1.05rem;letter-spacing:.5px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ===== Liquid Glass v2 (blue) ===== */
-:root,:root[data-theme="light"]{--page1:#e7f0ff;--page2:#e3f9f4;--bg:rgba(255,255,255,.5);--card:rgba(255,255,255,.55);--text:#101828;--muted:#586177;--track:rgba(60,80,120,.16);--gb:rgba(255,255,255,.85);--gs:0 14px 44px rgba(30,70,140,.2);--accent:#0a7aff;--accent2:#1fc8e8;--lens:rgba(105,115,140,.2);--orb1:#0a84ff;--orb2:#2dd4bf;--down:#22b455;--up:#f59e0b}
-:root[data-theme="dark"]{--page1:#04060d;--page2:#0a1526;--bg:rgba(255,255,255,.07);--card:rgba(255,255,255,.075);--text:#f2f6ff;--muted:#9aa6bf;--track:rgba(255,255,255,.15);--gb:rgba(255,255,255,.2);--gs:0 14px 44px rgba(0,0,0,.55);--accent:#4da3ff;--accent2:#22d3ee;--lens:rgba(255,255,255,.17);--orb1:#0a84ff;--orb2:#0e9f8e;--down:#30d158;--up:#ff9f0a}
+:root,:root[data-theme="light"]{--page1:#f1eeff;--page2:#e6fbff;--bg:rgba(255,255,255,.52);--card:rgba(255,255,255,.58);--text:#14112b;--muted:#5d5a7a;--track:rgba(80,70,150,.16);--gb:rgba(255,255,255,.88);--gs:0 14px 44px rgba(90,60,200,.22);--accent:#6d4aff;--accent2:#00b8d9;--lens:rgba(100,90,170,.2);--orb1:#8b5cf6;--orb2:#22d3ee;--orb3:#f472b6;--down:#12b76a;--up:#f79009}
+:root[data-theme="dark"]{--page1:#060514;--page2:#0b0f2a;--bg:rgba(255,255,255,.07);--card:rgba(255,255,255,.075);--text:#f4f2ff;--muted:#a09cc4;--track:rgba(255,255,255,.15);--gb:rgba(255,255,255,.2);--gs:0 14px 44px rgba(0,0,0,.6);--accent:#b9a2ff;--accent2:#22e0ff;--lens:rgba(255,255,255,.17);--orb1:#7c3aed;--orb2:#0891b2;--orb3:#c026d3;--down:#3dffa0;--up:#ffb020}
 body{background:var(--page1);padding-bottom:120px}
 .bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(160deg,var(--page1),var(--page2))}
 .bgfx i{position:absolute;border-radius:50%;opacity:.55;background:radial-gradient(circle closest-side,var(--orbc) 0%,transparent 100%);will-change:transform;animation:orb 24s ease-in-out infinite alternate}
 .bgfx .o1{--orbc:var(--orb1);width:560px;height:560px;top:-220px;left:-220px}
 .bgfx .o2{--orbc:var(--orb2);width:600px;height:600px;bottom:-240px;right:-240px;animation-delay:-12s}
+.bgfx .o3{--orbc:var(--orb3);width:480px;height:480px;top:34%;left:48%;opacity:.38;animation-delay:-6s}
 @keyframes orb{to{transform:translate3d(70px,50px,0) scale(1.15)}}
 /* pause every decorative animation while the finger is on a control or the page scrolls -> zero lag */
 html.touch .bgfx i,html.touch .mod,html.touch .mod::after,html.touch .mod-ico,html.touch .mod-go::after,html.touch .arr{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.bgfx i,.mod,.mod::after,.mod-ico,.mod-go::after,.arr,.lens.go,.dot{animation:none}}
+@media (prefers-reduced-motion:reduce){.bgfx i,.mod,.mod::after,.mod-ico,.mod-go::after,.arr,.lens.go{animation:none}}
 .card{background:var(--card);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid var(--gb);border-radius:34px;box-shadow:var(--gs),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.08)}
 .stat,.hg,.sess,.week,canvas{background:var(--bg);border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .stat,.sess,canvas{border-radius:20px}
@@ -116,13 +117,13 @@ html.touch .bgfx i,html.touch .mod,html.touch .mod::after,html.touch .mod-ico,ht
 .chip:active{transform:scale(.95)}
 .chip.on{background:var(--lens);color:var(--accent);font-weight:700;border-color:var(--gb);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -6px 14px rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.12)}
 select,input[type=number],input[type=url]{background:var(--bg);color:var(--text);border:1px solid var(--gb);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-#btn{border-radius:99px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 28px rgba(10,122,255,.45),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(0,0,0,.15);border:1px solid rgba(255,255,255,.4);transition:transform .15s}
+#btn{border-radius:99px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 28px rgba(124,92,255,.5),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(0,0,0,.15);border:1px solid rgba(255,255,255,.4);transition:transform .15s}
 #btn:active{transform:scale(.97)}
 #btn.stop{background:#ff453a;box-shadow:0 10px 28px rgba(255,69,58,.5),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 6px rgba(0,0,0,.15)}
 .big{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .bar{background:var(--track);border:1px solid var(--gb)}
 .bar>div{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 14px var(--accent)}
-.hero{border-radius:26px;background:linear-gradient(135deg,#0a7aff,#1fc8e8);border:1px solid rgba(255,255,255,.5);box-shadow:0 12px 32px rgba(10,122,255,.35),inset 0 2px 0 rgba(255,255,255,.55)}
+.hero{border-radius:26px;background:linear-gradient(135deg,#6d4aff 0%,#00b8d9 70%,#00e0a4 100%);border:1px solid rgba(255,255,255,.5);box-shadow:0 12px 32px rgba(109,74,255,.4),inset 0 2px 0 rgba(255,255,255,.55)}
 .wb{background:linear-gradient(180deg,var(--accent2),var(--accent))}
 .s-ico,.s-badge{background:var(--bg);border:1px solid var(--gb)}
 .s-badge{color:var(--accent)}
@@ -140,11 +141,11 @@ select,input[type=number],input[type=url]{background:var(--bg);color:var(--text)
 .lens{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:99px;z-index:0;background:var(--lens);border:1px solid var(--gb);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65),inset 0 -8px 16px rgba(255,255,255,.12),0 6px 18px rgba(0,0,0,.14);-webkit-backdrop-filter:blur(6px) saturate(170%) brightness(1.1);backdrop-filter:blur(6px) saturate(170%) brightness(1.1);transition:left .55s cubic-bezier(.34,1.45,.5,1),width .55s cubic-bezier(.34,1.45,.5,1)}
 .lens.go{animation:squish .4s ease-out}
 @keyframes squish{0%{scale:1 1}40%{scale:1.025 1.03}100%{scale:1 1}}
-.dot{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:rgba(255,255,255,.3);border:1.5px solid var(--gb);box-shadow:0 0 0 1px rgba(0,0,0,.06);pointer-events:none;z-index:3;animation:dot .5s forwards}
-@keyframes dot{from{opacity:1;scale:.6}to{opacity:0;scale:1.6}}
 .theme{max-width:230px;margin:0 auto 18px}
 .theme button{padding:8px 6px;font-size:.82rem}
-.tabbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(320px,calc(100% - 32px));z-index:60;padding:6px;background:var(--card);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:var(--gs),inset 0 1.5px 0 rgba(255,255,255,.55)}
+.tabbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(320px,calc(100% - 32px));z-index:60;padding:6px;background:none;border-color:transparent;box-shadow:none}
+/* glass layer is a separate pseudo-element, so the lens can see (and bend) what is behind the bar */
+.tabbar::before{content:"";position:absolute;inset:-1px;border-radius:99px;z-index:0;pointer-events:none;background:var(--card);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--gb);box-shadow:var(--gs),inset 0 1.5px 0 rgba(255,255,255,.55)}
 .tabbar .lens{top:6px;bottom:6px}
 .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 6px;font-size:.78rem}
 .tabbar svg{width:24px;height:24px}
@@ -156,6 +157,11 @@ select,input[type=number],input[type=url]{background:var(--bg);color:var(--text)
 :root[data-theme="light"] .lens::after{background:rgba(255,255,255,.65)}
 .lens.hold::after{opacity:1}
 .lens.drag{transition:width .38s cubic-bezier(.22,1,.36,1)}
+/* Instagram-style liquid lens on the bottom bar (Chromium): bends what is behind it, flat while it travels */
+.lg-rf .tabbar .lens{-webkit-backdrop-filter:url(#lg-f) blur(.4px) saturate(1.6) brightness(.97);backdrop-filter:url(#lg-f) blur(.4px) saturate(1.6) brightness(.97)}
+:root[data-theme="dark"].lg-rf .tabbar .lens{-webkit-backdrop-filter:url(#lg-f) blur(.4px) saturate(1.6) brightness(1.1);backdrop-filter:url(#lg-f) blur(.4px) saturate(1.6) brightness(1.1)}
+.lg-rf .tabbar .lens.mv,.lg-rf .tabbar .lens.drag{-webkit-backdrop-filter:blur(2px) saturate(1.7) brightness(.97);backdrop-filter:blur(2px) saturate(1.7) brightness(.97)}
+:root[data-theme="dark"].lg-rf .tabbar .lens.mv,:root[data-theme="dark"].lg-rf .tabbar .lens.drag{-webkit-backdrop-filter:blur(2px) saturate(1.7) brightness(1.1);backdrop-filter:blur(2px) saturate(1.7) brightness(1.1)}
 .tools{display:flex;gap:8px;margin-bottom:18px}
 .tools .theme{flex:1;max-width:none;margin:0}
 .tools .theme button{font-size:.78rem}
@@ -195,7 +201,7 @@ select,input[type=number],input[type=url]{background:var(--bg);color:var(--text)
 .mod.sm .mod-txt b{font-size:1.1rem}
 .mod.sm .mod-txt small{font-size:.74rem}
 .mod.sm .mod-go{padding:11px;font-size:.98rem}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.pbox,.tabbar{background:var(--page1)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.pbox,.tabbar::before{background:var(--page1)}}
 </style>
 
 <meta property="og:type" content="website">
@@ -210,7 +216,7 @@ select,input[type=number],input[type=url]{background:var(--bg);color:var(--text)
 <meta name="twitter:title" content="ডেটা খেকো Pro 😋 | আনলিমিটেড ডেটা শেষ করার টুল">
 <meta name="twitter:description" content="ফ্রি ওয়েব টুল: আপনার আনলিমিটেড এমবি/জিবি সর্বোচ্চ গতিতে ডাউনলোড ও আপলোড করে খরচ করুন। লিমিট, টাইমার, লাইভ গ্রাফ আর হিস্ট্রিসহ। Developed by 『ᴢᴏᴍʙɪᴇ_ʙᴏʏ』">
 <meta name="twitter:image" content="https://zombieboy-dev.github.io/data-eater/og-image.png">
-<meta name="theme-color" content="#0a84ff">
+<meta name="theme-color" content="#7c5cff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -219,7 +225,7 @@ select,input[type=number],input[type=url]{background:var(--bg);color:var(--text)
 <meta name="apple-mobile-web-app-title" content="ডেটা খেকো">
 </head>
 <body>
-<div class="bgfx" aria-hidden="true"><i class="o1"></i><i class="o2"></i></div>
+<div class="bgfx" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
 <div class="card">
   <h1>ডেটা খেকো Pro 😋</h1>
   <p class="sub">সর্বোচ্চ গতিতে এমবি/জিবি শেষ করার মেশিন</p>
@@ -474,7 +480,8 @@ function drawGraph(){
     arr.forEach((v,i) => { const x = i/59*w, y = h - v/max*(h-6) - 3; i ? ctx.lineTo(x,y) : ctx.moveTo(x,y); });
     ctx.stroke();
   };
-  line(gD, "#10b981"); line(gU, "#f59e0b");
+  const cs = getComputedStyle(document.documentElement);
+  line(gD, cs.getPropertyValue("--down").trim() || "#10b981"); line(gU, cs.getPropertyValue("--up").trim() || "#f59e0b");
 }
 
 /* ---------- render ---------- */
@@ -730,6 +737,48 @@ $("btn").onclick = () => running ? finish() : start();
 renderHist(); drawGraph();
 window.addEventListener("resize", drawGraph);
 
+/* ---------- Instagram-style liquid lens (refraction) for the bottom bar ---------- */
+const RF = /Chrome\//.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+if (RF){
+  document.documentElement.classList.add("lg-rf");
+  const w = document.createElement("div");
+  w.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-f" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+    '<feImage id="lg-map" x="0" y="0" width="150" height="56" preserveAspectRatio="none" result="m"/>' +
+    '<feDisplacementMap id="lg-d1" in="SourceGraphic" in2="m" scale="30" xChannelSelector="R" yChannelSelector="G" result="a"/>' +
+    '<feColorMatrix in="a" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>' +
+    '<feDisplacementMap id="lg-d2" in="SourceGraphic" in2="m" scale="28" xChannelSelector="R" yChannelSelector="G" result="b"/>' +
+    '<feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>' +
+    '<feDisplacementMap id="lg-d3" in="SourceGraphic" in2="m" scale="26" xChannelSelector="R" yChannelSelector="G" result="c"/>' +
+    '<feColorMatrix in="c" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bl"/>' +
+    '<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="bl" mode="screen"/></filter></svg>';
+  document.body.appendChild(w.firstChild);
+}
+const clampN = v => v < -1 ? -1 : v > 1 ? 1 : v;
+function makeMap(w, h){
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d"), im = g.createImageData(w, h), d = im.data, r = h/2, hw = Math.max(0, w/2 - r), B = r*.92;
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++){
+    const px = i + .5 - w/2, py = j + .5 - h/2, qx = Math.max(Math.abs(px) - hw, 0), len = Math.sqrt(qx*qx + py*py), dep = r - len, o = (j*w + i)*4;
+    let vx = 0, vy = 0;
+    if (dep > 0){
+      const nx = len > 1e-6 ? (px < 0 ? -qx : qx)/len : 0, ny = len > 1e-6 ? py/len : 1, t = Math.min(1, dep/B), rim = Math.pow(1 - t, 3);
+      vx = -nx*rim*.75 - px/(w/2)*.24; vy = -ny*rim*.75 - py/r*.24;
+    }
+    d[o] = 128 + 127*clampN(vx); d[o+1] = 128 + 127*clampN(vy); d[o+2] = 128; d[o+3] = 255;
+  }
+  g.putImageData(im, 0, 0); return c.toDataURL();
+}
+let mapKey = "";
+function refr(w, h){
+  if (!RF || !w || !h) return;
+  w = Math.round(w); h = Math.round(h);
+  const k = w + "x" + h; if (k === mapKey) return; mapKey = k;
+  const u = makeMap(w, h), mx = h*.3, mp = $("lg-map");
+  mp.setAttribute("href", u); mp.setAttributeNS("http://www.w3.org/1999/xlink", "href", u);
+  mp.setAttribute("width", w); mp.setAttribute("height", h);
+  $("lg-d1").setAttribute("scale", 2*mx); $("lg-d2").setAttribute("scale", 2*mx*.92); $("lg-d3").setAttribute("scale", 2*mx*.84);
+}
+
 /* ---------- liquid glass segmented controls ---------- */
 function placeLens(box){
   const on = box.querySelector("button.on"), lens = box.querySelector(".lens");
@@ -739,6 +788,18 @@ function placeLens(box){
     lens.style.setProperty("--tx", on.offsetLeft + "px"); lens.style.width = on.offsetWidth + "px";
     requestAnimationFrame(() => { lens.style.transition = ""; lens.dataset.ready = "1"; });
   } else { lens.style.setProperty("--tx", on.offsetLeft + "px"); lens.style.width = on.offsetWidth + "px"; }
+  if (box.id === "tabs") refr(on.offsetWidth, lens.offsetHeight);
+}
+/* liquid travel: the lens first stretches over both tabs, then the tail catches up */
+function mvOn(lens, ms){ lens.classList.add("mv"); clearTimeout(lens._mv); lens._mv = setTimeout(() => lens.classList.remove("mv"), ms); }
+function stretch(box, a, b){
+  const lens = box.querySelector(".lens"); if (!lens || !lens.dataset.ready){ placeLens(box); return; }
+  const l = Math.min(a.offsetLeft, b.offsetLeft), r = Math.max(a.offsetLeft + a.offsetWidth, b.offsetLeft + b.offsetWidth);
+  mvOn(lens, 560);
+  lens.style.transition = "transform .16s ease-out, width .16s ease-out";
+  lens.style.setProperty("--tx", l + "px"); lens.style.width = (r - l) + "px";
+  clearTimeout(lens._st);
+  lens._st = setTimeout(() => { lens.style.transition = ""; placeLens(box); }, 150);
 }
 function seg(id, cb, lock){
   const box = $(id), lens = box.querySelector(".lens");
@@ -748,7 +809,8 @@ function seg(id, cb, lock){
   let st = null;
 
   function commit(b, startBtn, squish){
-    setOn(b); placeLens(box);
+    setOn(b);
+    if (squish && startBtn && startBtn !== b) stretch(box, startBtn, b); else placeLens(box);
     if (squish){ lens.classList.remove("go"); void lens.offsetWidth; lens.classList.add("go"); }
     if (b !== startBtn) cb(b.dataset.v);
   }
@@ -772,9 +834,6 @@ function seg(id, cb, lock){
           rl: r.left, lw: lw, min: bs[0].offsetLeft, max: last.offsetLeft + last.offsetWidth - lw,
           ms: bs.map(b => ({b: b, l: b.offsetLeft, w: b.offsetWidth}))};
     root.classList.add("touch");
-    const d = document.createElement("i");
-    d.className = "dot"; d.style.left = (e.clientX - r.left) + "px"; d.style.top = (e.clientY - r.top) + "px";
-    box.appendChild(d); setTimeout(() => d.remove(), 520);
     try{ box.setPointerCapture(e.pointerId); }catch(_){}
     if (st.onLens){ lens.classList.remove("go"); lens.classList.add("hold"); }
   });
@@ -796,7 +855,7 @@ function seg(id, cb, lock){
     root.classList.remove("touch");
     lens.classList.remove("hold","drag");
     try{ box.releasePointerCapture(e.pointerId); }catch(_){}
-    if (s.drag){ commit(current(), s.start, false); return; }
+    if (s.drag){ mvOn(lens, 450); commit(current(), s.start, false); return; }
     if (e.type === "pointercancel") return;
     const el = document.elementFromPoint(e.clientX, e.clientY);
     const b = el && el.closest ? el.closest("#" + id + " button") : null;
@@ -957,10 +1016,17 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => SEGS
   document.querySelectorAll("[data-join]").forEach(a => a.addEventListener("click", close));
 })();
 
-/* ---------- APK download button: hidden inside the installed app and on iPhone ---------- */
+/* ---------- APK download button: shown ONLY on the normal web page (Android/desktop browser).
+   Hidden inside the installed app (Capacitor / WebView / TWA / installed PWA) and on iPhone ---------- */
 (function(){
-  const inApp = window.Capacitor || navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
-  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const ua = navigator.userAgent;
+  const inApp = !!window.Capacitor
+    || navigator.standalone
+    || (window.matchMedia && (matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || matchMedia("(display-mode: minimal-ui)").matches))
+    || /; wv\)/.test(ua)                                   // Android WebView (app wrapper)
+    || (document.referrer || "").indexOf("android-app://") === 0   // Trusted Web Activity
+    || /DataEater/i.test(ua);                               // custom app user-agent, if you ever add one
+  const ios = /iPhone|iPad|iPod/i.test(ua);
   if (!inApp && !ios) $("dlApp").hidden = false;
 })();
 
