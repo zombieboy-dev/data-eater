@@ -552,8 +552,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
   <div id="err"></div>
   <div class="chips" id="limits">
     <div class="chip" data-v="1">1 GB</div>
-    <div class="chip on" data-v="5">5 GB</div>
-    <div class="chip" data-v="inf">∞ আনলিমিটেড</div>
+    <div class="chip" data-v="5">5 GB</div>
+    <div class="chip on" data-v="inf">∞ আনলিমিটেড</div>
     <div class="chip" data-v="custom">কাস্টম</div>
   </div>
   <div id="customBox"><div class="row"><input id="customGB" type="number" min="0.01" step="any" placeholder="সংখ্যা লিখুন"><div class="seg sm" id="unitSeg"><i class="lens"></i><button data-v="MB">MB</button><button class="on" data-v="GB">GB</button></div></div></div>
@@ -672,7 +672,7 @@ let btnState = "start";
 function paintBtn(){ $("ring").dataset.s = btnState; $("btn").textContent = btnState === "stop" ? L("বন্ধ করুন","Stop") : btnState === "again" ? L("আবার শুরু করুন","Start again") : L("শুরু করুন","Start"); }
 
 const mode = "both";   // always download + upload together
-let limitKey = "5";
+let limitKey = "inf";
 let running = false, down = 0, up = 0, startT = 0, t0 = 0, ctrl = null, timer = null, wake = null;
 let lastD = 0, lastU = 0, lastT = 0, peak = 0, endT = 0;
 let gD = [], gU = [];
