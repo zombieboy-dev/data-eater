@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>(function(){var t=null;try{t=localStorage.getItem("deTheme")}catch(e){}if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
 <title>ডেটা খেকো Pro | আনলিমিটেড ডেটা শেষ করার টুল</title>
 <meta name="description" content="ফ্রি ওয়েব টুল: আপনার আনলিমিটেড এমবি/জিবি সর্বোচ্চ গতিতে ডাউনলোড ও আপলোড করে খরচ করুন। লিমিট, টাইমার, লাইভ গ্রাফ আর হিস্ট্রিসহ। Developed by 『ᴢᴏᴍʙɪᴇ_ʙᴏʏ』">
 <style>
@@ -341,9 +341,11 @@ select,input[type=number],input[type=url]{border-radius:99px;padding-left:18px;p
 .stat,.net,.hg,.sess,.week,canvas{border-radius:22px}
 .s-ico{border-radius:14px}
 .hero{border-radius:26px}
-.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.chips{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
 .chip{grid-column:span 2;min-width:0}
-.chip[data-v="custom"]{grid-column:span 6}
+.chip[data-v="inf"]{grid-column:span 3}
+.chip[data-v="custom"]{grid-column:span 7}
+.chip{white-space:nowrap}
 #limits{margin-top:18px}
 
 /* ===== Premium v4 ===== */
@@ -502,9 +504,25 @@ canvas{background:none;border:1px solid var(--gb);border-radius:18px;height:92px
 #customBox{margin-bottom:6px}
 .stats{margin-top:14px}
 
+/* no page zoom (pinch / double-tap) */
+html,body{touch-action:pan-x pan-y}
 /* no copying */
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text}
+
+/* ===== Palette v8: indigo · violet · gold ===== */
+:root,:root[data-theme="light"]{--page1:#f3f3fc;--page2:#e6e6f8;--bg:rgba(255,255,255,.7);--card:rgba(255,255,255,.86);--text:#12122e;--muted:#66678a;--track:rgba(20,20,70,.07);--gb:rgba(20,20,70,.09);--gs:0 30px 60px -30px rgba(50,40,140,.32),0 2px 8px rgba(20,20,70,.05);--accent:#4338ca;--accent2:#6d28d9;--fill1:#4f46e5;--fill2:#7c3aed;--lens:rgba(79,70,229,.14);--seg-on:#fff;--orb1:#818cf8;--orb2:#a78bfa;--down:#059669;--up:#d97706;--edge1:rgba(255,255,255,.95);--edge2:rgba(110,110,200,.3)}
+:root[data-theme="dark"]{--page1:#07071a;--page2:#0e0b26;--bg:rgba(255,255,255,.045);--card:rgba(255,255,255,.05);--text:#ecebff;--muted:#9a9cc4;--track:rgba(255,255,255,.08);--gb:rgba(255,255,255,.09);--gs:0 30px 70px -30px rgba(0,0,0,.85),0 2px 8px rgba(0,0,0,.3);--accent:#a5b4fc;--accent2:#c4b5fd;--fill1:#6366f1;--fill2:#8b5cf6;--lens:rgba(255,255,255,.16);--seg-on:rgba(255,255,255,.13);--orb1:#4f46e5;--orb2:#7c3aed;--down:#34d399;--up:#fbbf24;--edge1:rgba(255,255,255,.28);--edge2:rgba(255,255,255,.04)}
+.ring[data-s="start"] #btn{box-shadow:0 18px 30px -16px rgba(79,70,229,.65)}
+/* gold PRO mark */
+.pro{color:#b7791f;border-color:rgba(183,121,31,.4)}
+:root[data-theme="dark"] .pro{color:#f0c75e;border-color:rgba(240,199,94,.38)}
+/* promo: deep indigo card with a gold call-to-action */
+.mod{background:linear-gradient(135deg,#251f6e 0%,#130f3d 100%);border:1px solid rgba(240,199,94,.35);box-shadow:0 22px 38px -24px rgba(20,12,70,.85);color:#fff}
+.mod-ico{background:rgba(240,199,94,.14);color:#f0c75e}
+.mod-tag{color:#f0c75e;opacity:1}
+.mod-txt small{opacity:.78}
+.mod-go{background:linear-gradient(135deg,#f7d27a,#e5a93b);color:#1c1650;box-shadow:none}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.pbox,.tabbar::before{background:var(--page1)}}
 </style>
 
@@ -520,7 +538,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <meta name="twitter:title" content="ডেটা খেকো Pro | আনলিমিটেড ডেটা শেষ করার টুল">
 <meta name="twitter:description" content="ফ্রি ওয়েব টুল: আপনার আনলিমিটেড এমবি/জিবি সর্বোচ্চ গতিতে ডাউনলোড ও আপলোড করে খরচ করুন। লিমিট, টাইমার, লাইভ গ্রাফ আর হিস্ট্রিসহ। Developed by 『ᴢᴏᴍʙɪᴇ_ʙᴏʏ』">
 <meta name="twitter:image" content="https://zombieboy-dev.github.io/data-eater/og-image.png">
-<meta name="theme-color" content="#4361ee">
+<meta name="theme-color" content="#4f46e5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1275,6 +1293,11 @@ window.addEventListener("resize", () => SEGS.forEach(i => placeLens($(i))));
 window.addEventListener("load", () => SEGS.forEach(i => placeLens($(i))));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => SEGS.forEach(i => placeLens($(i))));
 
+
+/* ---------- block page zoom: pinch (iOS gestures + multi-touch) and ctrl+wheel ---------- */
+["gesturestart","gesturechange","gestureend"].forEach(t => document.addEventListener(t, e => e.preventDefault()));
+document.addEventListener("touchmove", e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, {passive:false});
+document.addEventListener("wheel", e => { if (e.ctrlKey) e.preventDefault(); }, {passive:false});
 
 /* ---------- block text selection / copy / long-press menu (inputs stay usable) ---------- */
 ["contextmenu","selectstart","dragstart","copy","cut"].forEach(t => document.addEventListener(t, e => {
