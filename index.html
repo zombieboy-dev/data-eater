@@ -523,6 +523,33 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .mod-tag{color:#f0c75e;opacity:1}
 .mod-txt small{opacity:.78}
 .mod-go{background:linear-gradient(135deg,#f7d27a,#e5a93b);color:#1c1650;box-shadow:none}
+
+/* sliding limit bar */
+#limits{margin-top:14px}
+#limSeg button{white-space:nowrap;font-size:.84rem}
+#limSeg button[data-v="1"],#limSeg button[data-v="5"]{flex:1}
+#limSeg button[data-v="inf"]{flex:1.5}
+#limSeg.none .lens{opacity:0}
+#custChip{margin-top:8px;display:block;text-align:center;cursor:pointer}
+
+/* clearer sliding toggles in light (day) mode: tinted track, solid coloured selection */
+:root[data-theme="light"]{--lens:rgba(79,70,229,.22)}
+:root[data-theme="light"] .seg:not(.tabbar){background:rgba(79,70,229,.08);border-color:rgba(79,70,229,.2)}
+:root[data-theme="light"] .seg:not(.tabbar) button{color:#4b4d7a}
+:root[data-theme="light"] .seg:not(.tabbar) button.on{color:#fff}
+:root[data-theme="light"] .seg:not(.tabbar) .lens{background:linear-gradient(135deg,var(--fill1),var(--fill2));border-color:transparent;box-shadow:0 8px 16px -8px rgba(79,70,229,.7)}
+:root[data-theme="light"] .seg:not(.tabbar) .lens::after{background:rgba(255,255,255,.18)}
+:root[data-theme="light"] .tabbar button.on{font-weight:800}
+:root[data-theme="light"] .pbox{background:rgba(255,255,255,.95)}
+
+/* night mode: floating liquid-glass selection */
+:root[data-theme="dark"] .seg:not(.tabbar){background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.1);box-shadow:inset 0 2px 8px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.05)}
+:root[data-theme="dark"] .seg:not(.tabbar) button{color:#9ea1cf}
+:root[data-theme="dark"] .seg:not(.tabbar) button.on{color:#fff;text-shadow:0 1px 8px rgba(120,110,255,.7)}
+:root[data-theme="dark"] .seg:not(.tabbar) .lens{background:linear-gradient(160deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.1) 45%,rgba(139,92,246,.38) 100%);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -10px 16px rgba(139,92,246,.22),0 12px 24px -6px rgba(99,102,241,.75),0 3px 8px rgba(0,0,0,.45)}
+:root[data-theme="dark"] .seg:not(.tabbar) .lens::before{content:"";position:absolute;left:12%;right:12%;top:2px;height:42%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0));pointer-events:none}
+:root[data-theme="dark"] .seg:not(.tabbar) .lens::after{background:rgba(255,255,255,.22)}
+:root[data-theme="dark"] .pbox{background:rgba(14,12,40,.94)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.pbox,.tabbar::before{background:var(--page1)}}
 </style>
 
@@ -568,11 +595,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
     <button id="btn">শুরু করুন</button>
   </div>
   <div id="err"></div>
-  <div class="chips" id="limits">
-    <div class="chip" data-v="1">1 GB</div>
-    <div class="chip" data-v="5">5 GB</div>
-    <div class="chip on" data-v="inf">∞ আনলিমিটেড</div>
-    <div class="chip" data-v="custom">কাস্টম</div>
+  <div id="limits">
+    <div class="seg" id="limSeg"><i class="lens"></i><button data-v="1">1 GB</button><button data-v="5">5 GB</button><button class="on" data-v="inf">∞ আনলিমিটেড</button></div>
+    <div class="chip" id="custChip" data-v="custom">কাস্টম</div>
   </div>
   <div id="customBox"><div class="row"><input id="customGB" type="number" min="0.01" step="any" placeholder="সংখ্যা লিখুন"><div class="seg sm" id="unitSeg"><i class="lens"></i><button data-v="MB">MB</button><button class="on" data-v="GB">GB</button></div></div></div>
   <div class="bar" hidden><div id="fill"></div></div>
@@ -705,7 +730,11 @@ function pick(boxId, cb){
     c.classList.add("on"); cb(c.dataset.v);
   });
 }
-pick("limits", v => { limitKey = v; $("customBox").classList.toggle("show", v === "custom"); if (v === "custom") requestAnimationFrame(() => placeLens($("unitSeg"))); });
+pick("limits", v => {            // only the Custom chip is a .chip: it deselects the sliding bar
+  limitKey = v; $("customBox").classList.add("show"); $("limSeg").classList.add("none");
+  $("limSeg").querySelectorAll("button").forEach(b => b.classList.remove("on"));
+  requestAnimationFrame(() => placeLens($("unitSeg")));
+});
 
 /* ---------- storage (safe) ---------- */
 function load(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
@@ -1275,7 +1304,7 @@ try{
   };
   if (mq.addEventListener) mq.addEventListener("change", follow); else if (mq.addListener) mq.addListener(follow);
 }catch(e){}
-const SEGS = ["themeSeg","langSeg","tabs","thrSeg","unitSeg"];
+const SEGS = ["themeSeg","langSeg","tabs","thrSeg","unitSeg","limSeg"];
 const curTheme = document.documentElement.getAttribute("data-theme");
 $("themeSeg").querySelector('[data-v="'+curTheme+'"]').classList.add("on");
 $("langSeg").querySelector('[data-v="'+LANG+'"]').classList.add("on");
@@ -1283,6 +1312,9 @@ seg("langSeg", v => { LANG = v; try{ localStorage.setItem("deLang", v); }catch(e
 seg("themeSeg", setTheme, false);
 seg("thrSeg", () => {}, true);
 seg("unitSeg", () => {}, true);
+seg("limSeg", v => {             // 1 GB / 5 GB / Unlimited: slide or tap
+  limitKey = v; $("custChip").classList.remove("on"); $("customBox").classList.remove("show"); $("limSeg").classList.remove("none");
+}, true);
 applyLang(); SEGS.forEach(i => placeLens($(i)));
 seg("tabs", v => {
   $("vBurn").hidden = v !== "burn"; $("vHist").hidden = v !== "hist";
